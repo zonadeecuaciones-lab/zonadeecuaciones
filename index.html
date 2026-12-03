@@ -69,7 +69,7 @@
                 <!-- Logo y Nombre del Sitio -->
                 <a href="#inicio" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-xl shadow-sm group-hover:bg-acento-hover transition-colors">
-                        <img class="w-10 h-10 rounded-xl" src="ZDE.png" alt="Descripción de la imagen">
+                        <img class="w-10 h-10 rounded-xl" src="ZDE.PNG" alt="Logo Zona de Ecuaciones">
                     </div>
                     <div>
                         <!-- EDITABLE: Nombre principal y subtítulo corto -->
@@ -168,51 +168,43 @@
         </section>
 
         <!-- ===================================================================
-             SECCIÓN 3: CURIOSIDAD O DESAFÍO DE LA SEMANA
-             Bloque ideal para actualizar periódicamente con una pregunta
-             rápida o un dato curioso con respuesta oculta.
+             SECCIÓN 3: CARRUSEL DE CURIOSIDADES Y DESAFÍOS
+             Deslizable horizontalmente (táctil en móvil o con flechas en PC).
+             Se alimenta automáticamente desde la lista "CURIOSIDADES" en JS.
         ==================================================================== -->
         <section id="desafio" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-            <div class="bg-destacado-fondo border border-destacado-borde rounded-3xl p-6 sm:p-8 shadow-sm">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div class="space-y-2 max-w-3xl">
-                        <span class="inline-block px-3 py-1 rounded-lg bg-destacado-borde/50 text-tinta text-xs font-bold uppercase tracking-wider">
-                            💡 Curiosidad / Desafío destacado
-                        </span>
-                        <!-- EDITABLE: Título del desafío -->
-                        <h2 class="text-xl sm:text-2xl font-bold text-tinta">
-                            ¿Por qué la suma de los primeros números impares siempre da un cuadrado perfecto?
-                        </h2>
-                        <!-- EDITABLE: Consigna o desarrollo breve -->
-                        <p class="text-tinta-suave">
-                            Observa esta secuencia: <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 = 1²</span>, 
-                            <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 + 3 = 4 = 2²</span>, 
-                            <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 + 3 + 5 = 9 = 3²</span>... 
-                            ¿Cuánto dará la suma de los primeros 100 números impares?
-                        </p>
-                    </div>
-                    <div class="shrink-0">
-                        <button id="btn-revelar-desafio" class="w-full md:w-auto px-5 py-3 rounded-xl bg-destacado-btn hover:bg-destacado-btn-hover text-white font-semibold transition-colors shadow-sm">
-                            Ver explicación
-                        </button>
-                    </div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-acento">Explora y resuelve</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-tinta">Curiosidades y Desafíos</h2>
                 </div>
 
-                <!-- Respuesta oculta que se despliega al hacer clic -->
-                <div id="respuesta-desafio" class="hidden mt-6 pt-6 border-t border-destacado-borde text-tinta-suave text-sm sm:text-base leading-relaxed">
-                    <!-- EDITABLE: Respuesta del desafío -->
-                    <p>
-                        <strong class="text-tinta">Explicación visual:</strong> Si imaginas un cuadrado de 1×1 y le agregas una "L" de 3 cuadraditos alrededor, formas un cuadrado de 2×2. Si luego agregas una "L" de 5 cuadraditos, formas uno de 3×3. Cada nuevo número impar completa exactamente la siguiente capa del cuadrado. Por lo tanto, la suma de los primeros <span class="font-mono font-semibold text-tinta">100</span> impares es <span class="font-mono font-semibold text-tinta">100² = 10.000</span>.
-                    </p>
+                <!-- Controles de desplazamiento (solo visibles en escritorio) -->
+                <div class="hidden md:flex items-center gap-2">
+                    <button id="btn-curiosidad-prev" aria-label="Curiosidad anterior" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta hover:border-acento/50 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <button id="btn-curiosidad-next" aria-label="Siguiente curiosidad" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta hover:border-acento/50 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
-        </section>
 
+            <!-- Contenedor deslizable horizontal -->
+            <div id="carrusel-curiosidades" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <!-- Las tarjetas de curiosidades se insertan desde JavaScript -->
+            </div>
+        </section>
+		
         <!-- ===================================================================
              SECCIÓN 4: BLOG DE CONTENIDOS Y ARTÍCULOS
              El corazón del sitio. Los artículos se generan automáticamente
              desde la lista "ARTICULOS" en el bloque <script> al final del archivo.
-             Aquí solo está la estructura del buscador, los filtros y la grilla.
+             Deslizable horizontalmente en cualquier categoría seleccionada.
         ==================================================================== -->
         <section id="blog" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -235,13 +227,29 @@
                 </div>
             </div>
 
-            <!-- Botones de filtro por categoría (se generan dinámicamente según tus artículos) -->
-            <div id="contenedor-filtros" class="flex flex-wrap gap-2 mb-8">
-                <!-- Los botones se insertan automáticamente mediante JavaScript -->
+            <!-- Botones de filtro por categoría y controles de desplazamiento en escritorio -->
+            <div class="flex items-center justify-between gap-4 mb-8">
+                <div id="contenedor-filtros" class="flex flex-wrap gap-2">
+                    <!-- Los botones se insertan automáticamente mediante JavaScript -->
+                </div>
+
+                <!-- Flechas de desplazamiento para el carrusel de artículos (solo escritorio) -->
+                <div class="hidden md:flex items-center gap-2 shrink-0">
+                    <button id="btn-articulos-prev" aria-label="Artículos anteriores" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta hover:border-acento/50 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <button id="btn-articulos-next" aria-label="Siguientes artículos" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta hover:border-acento/50 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
-            <!-- Grilla donde se dibujan las tarjetas de los artículos -->
-            <div id="contenedor-articulos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Carrusel horizontal donde se dibujan las tarjetas de los artículos -->
+            <div id="contenedor-articulos" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <!-- Las tarjetas se insertan automáticamente mediante JavaScript -->
             </div>
 
@@ -400,6 +408,7 @@
             un nuevo bloque { ... } al principio de la lista ARTICULOS.
          2. Para sumar una herramienta nueva: ve a "ZONA EDITABLE B" y agrega
             un nuevo bloque { ... } a la lista HERRAMIENTAS.
+         3. Para sumar una curiosidad deslizable: ve a "ZONA EDITABLE C".
     ======================================================================== -->
     <script>
         /* =====================================================================
@@ -455,6 +464,123 @@
                     </ul>
                     <p>Como el área total del cuadrado grande y el área de los cuatro triángulos no cambiaron, los espacios libres necesariamente tienen la misma área: <strong class="font-mono">a² + b² = c²</strong>.</p>
                 `
+            },
+            {
+                id: 4,
+                titulo: "¿Por qué las abejas construyen sus panales con hexágonos?",
+                categoria: "Geometría",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "4 min",
+                resumen: "Un problema clásico de optimización geométrica: cómo encerrar la mayor área posible usando la menor cantidad de cera.",
+                contenido: `
+                    <p>Si quieres cubrir un plano completo usando polígonos regulares sin dejar espacios vacíos (lo que se conoce como <em>teselación regular</em>), solo existen tres figuras posibles: el <strong class="text-tinta">triángulo equilátero</strong>, el <strong class="text-tinta">cuadrado</strong> y el <strong class="text-tinta">hexágono regular</strong>.</p>
+                    <p>Cuando comparamos las tres figuras con exactamente la misma área, el hexágono es el que tiene el <strong class="text-tinta">menor perímetro</strong>. Para las abejas, esto significa gastar la menor cantidad posible de energía y cera para construir las paredes de cada celda.</p>
+                    <div class="p-4 rounded-2xl bg-acento-claro border border-acento/20 text-tinta">
+                        <strong>Dato histórico:</strong> Este principio se conoce como la <em>Conjetura del panal</em>, mencionada ya en el siglo IV por Pappus de Alejandría y demostrada rigurosamente recién en 1999 por el matemático Thomas Hales.
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                titulo: "La banda de Möbius: una superficie con una sola cara",
+                categoria: "Geometría",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "3 min",
+                resumen: "Cómo un simple giro de 180 grados en una tira de papel desafía nuestra intuición sobre el espacio y las dimensiones.",
+                contenido: `
+                    <p>Toma una tira rectangular de papel, dale media vuelta (<span class="font-mono text-tinta">180°</span>) a uno de sus extremos y pégalo con el otro. Acabas de construir una <strong class="text-tinta">banda de Möbius</strong>, uno de los objetos más famosos de la topología.</p>
+                    <p>Si apoyas un lápiz en el centro de la cinta y trazas una línea continua sin levantarlo, volverás al punto de partida habiendo recorrido <strong class="text-tinta">ambos lados</strong> del papel. ¡La banda tiene una sola cara y un solo borde!</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong class="text-tinta">Experimento rápido:</strong> Si cortas la banda longitudinalmente por la mitad, no obtendrás dos anillos separados, sino un único anillo más largo con dos giros completos.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 6,
+                titulo: "Qué son los logaritmos y cómo domestican números gigantes",
+                categoria: "Contenidos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "4 min",
+                resumen: "Entender el logaritmo como la pregunta inversa a la potencia y su uso en escalas como los decibeles o los terremotos.",
+                contenido: `
+                    <p>Cuando escribimos <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">2³ = 8</span>, estamos multiplicando el 2 tres veces. El logaritmo hace la pregunta al revés: <strong class="text-tinta">¿a qué exponente debo elevar el 2 para obtener 8?</strong> La respuesta es <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">log₂(8) = 3</span>.</p>
+                    <p>Su gran utilidad radica en transformar multiplicaciones en sumas y comprimir escalas enormes en números manejables.</p>
+                    <div class="p-4 rounded-2xl bg-acento-claro border border-acento/20 text-tinta">
+                        <strong>En la vida real:</strong> En la escala de Richter o en los decibeles, subir <span class="font-mono">1</span> unidad no significa un poco más, sino multiplicar la intensidad por <span class="font-mono">10</span>.
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                titulo: "Funciones lineales y cuadráticas: leer la forma desde la fórmula",
+                categoria: "Contenidos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "5 min",
+                resumen: "Cómo anticipar la inclinación de una recta o la apertura de una parábola con solo mirar sus coeficientes.",
+                contenido: `
+                    <p>Una ecuación algebraica es como el plano de construcción de un gráfico. En una función lineal <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">f(x) = m·x + b</span>, el número <strong class="font-mono text-tinta">m</strong> indica cuánto sube o baja la recta por cada paso a la derecha, mientras que <strong class="font-mono text-tinta">b</strong> marca dónde corta al eje vertical.</p>
+                    <p>En una función cuadrática <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">f(x) = a·x² + b·x + c</span>, el signo de <strong class="font-mono text-tinta">a</strong> define si la parábola sonríe (<span class="font-mono">a &gt; 0</span>) o mira hacia abajo (<span class="font-mono">a &lt; 0</span>).</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Cuanto mayor es el valor absoluto de <span class="font-mono">a</span>, más estrecha y empinada se vuelve la curva.</li>
+                        <li>El término independiente <span class="font-mono">c</span> sigue indicando el corte exacto con el eje <span class="font-mono">y</span>.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 8,
+                titulo: "Porcentajes reversibles: el truco de la propiedad conmutativa",
+                categoria: "Contenidos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "3 min",
+                resumen: "Por qué calcular el 8% de 50 es exactamente igual que calcular el 50% de 8, y cómo usarlo para resolver cuentas mentales.",
+                contenido: `
+                    <p>A veces nos piden calcular un porcentaje que parece incómodo a primera vista, como el <strong class="font-mono text-tinta">16% de 25</strong>.</p>
+                    <p>Por definición, calcular el <span class="font-mono">x%</span> de <span class="font-mono">y</span> es hacer <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">(x · y) / 100</span>. Como el orden de los factores no altera el producto, eso es idéntico a <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">(y · x) / 100</span>, es decir, el <strong class="text-tinta">y% de x</strong>.</p>
+                    <p>Así, el <span class="font-mono text-tinta">16% de 25</span> es lo mismo que el <span class="font-mono text-tinta">25% de 16</span> (la cuarta parte de 16), que da <strong class="font-mono text-acento">4</strong> al instante.</p>
+                `
+            },
+            {
+                id: 9,
+                titulo: "El problema de Monty Hall: ¿conviene cambiar de puerta?",
+                categoria: "Curiosidades",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "4 min",
+                resumen: "Un famoso acertijo de probabilidad que confundió incluso a matemáticos profesionales y demuestra cómo la información cambia las chances.",
+                contenido: `
+                    <p>Imagina un concurso televisivo con <strong class="font-mono text-tinta">3 puertas</strong>: detrás de una hay un auto y detrás de las otras dos hay cabras. Eliges una puerta (por ejemplo, la 1).</p>
+                    <p>El presentador, que sabe dónde está el premio, abre una de las puertas restantes (digamos la 3) mostrando una cabra, y te pregunta: <strong class="text-tinta">¿mantienes tu elección o cambias a la puerta 2?</strong></p>
+                    <div class="p-4 rounded-2xl bg-acento-claro border border-acento/20 text-tinta">
+                        <strong>La respuesta contraintuitiva:</strong> Siempre conviene cambiar. Al elegir al principio tenías <span class="font-mono">1/3</span> de probabilidad de acertar y <span class="font-mono">2/3</span> de fallar. Al abrir una puerta vacía, toda esa probabilidad de <span class="font-mono">2/3</span> se concentra en la puerta que no elegiste.
+                    </div>
+                `
+            },
+            {
+                id: 10,
+                titulo: "¿Por qué 0,999... periódico es exactamente igual a 1?",
+                categoria: "Curiosidades",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "3 min",
+                resumen: "Dos demostraciones cortas y elegantes para entender por qué no falta ningún 'infinitésimo' entre 0,999... y 1.",
+                contenido: `
+                    <p>A primera vista parece que a <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">0,99999...</span> siempre le falta un poquito para llegar a <strong class="font-mono text-tinta">1</strong>. Sin embargo, en los números reales representan exactamente el mismo valor.</p>
+                    <p>Una forma rápida de verlo es con fracciones: sabemos que <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">1/3 = 0,33333...</span>. Si multiplicamos ambos lados por <strong class="font-mono text-tinta">3</strong>, obtenemos <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">3/3 = 0,99999...</span>, es decir, <strong class="font-mono text-acento">1 = 0,99999...</strong>.</p>
+                    <p>Otra pista: entre dos números reales distintos siempre existe otro número en el medio (su promedio), pero no existe ningún número entre <span class="font-mono">0,999...</span> y <span class="font-mono">1</span>.</p>
+                `
+            },
+            {
+                id: 11,
+                titulo: "La leyenda del tablero de ajedrez y los granos de trigo",
+                categoria: "Curiosidades",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "4 min",
+                resumen: "Cómo duplicar una cantidad 64 veces seguidas produce un número tan colosal que supera la producción mundial de siglos.",
+                contenido: `
+                    <p>Cuenta la leyenda que el inventor del ajedrez pidió como recompensa <strong class="font-mono text-tinta">1 grano de trigo</strong> por la primera casilla del tablero, <strong class="font-mono text-tinta">2</strong> por la segunda, <strong class="font-mono text-tinta">4</strong> por la tercera, duplicando la cantidad en cada una de las 64 casillas.</p>
+                    <p>Al principio parece un pedido humilde, pero el crecimiento exponencial (<span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">2⁶⁴ − 1</span>) alcanza exactamente <strong class="font-mono text-tinta">18.446.744.073.709.551.615</strong> granos.</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Esa cantidad equivale a más de <strong class="text-tinta">1.000 años</strong> de la cosecha mundial actual de trigo.</li>
+                    </ul>
+                `
             }
         ];
 
@@ -490,6 +616,49 @@
                 descripcion: "Simulaciones interactivas gratuitas de la Universidad de Colorado para explorar fracciones, áreas y probabilidad.",
                 url: "https://phet.colorado.edu/es/simulations/filter?subjects=math",
                 icono: "🧪"
+            }
+        ];
+
+        /* =====================================================================
+           ZONA EDITABLE C: CARRUSEL DE CURIOSIDADES Y DESAFÍOS
+           Copia un bloque { ... } para agregar una nueva tarjeta deslizable.
+        ===================================================================== */
+        const CURIOSIDADES = [
+            {
+                etiqueta: "💡 Desafío destacado",
+                titulo: "¿Por qué la suma de los primeros números impares siempre da un cuadrado perfecto?",
+                consigna: `Observa esta secuencia: <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 = 1²</span>, <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 + 3 = 4 = 2²</span>, <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 + 3 + 5 = 9 = 3²</span>... ¿Cuánto dará la suma de los primeros 100 números impares?`,
+                explicacion: `<strong class="text-tinta">Explicación visual:</strong> Si imaginas un cuadrado de 1×1 y le agregas una "L" de 3 cuadraditos alrededor, formas un cuadrado de 2×2. Cada nuevo número impar completa exactamente la siguiente capa. Por lo tanto, la suma de los primeros <span class="font-mono font-semibold text-tinta">100</span> impares es <span class="font-mono font-semibold text-tinta">100² = 10.000</span>.`
+            },
+            {
+                etiqueta: "🎲 Probabilidad",
+                titulo: "La paradoja del cumpleaños",
+                consigna: `En una sala con solo <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">23 personas</span>, ¿qué probabilidad dirías que hay de que al menos dos cumplan años el mismo día?`,
+                explicacion: `<strong class="text-tinta">Más del 50% (exactamente 50,7%):</strong> No estamos buscando que alguien cumpla el <em>mismo día que tú</em>, sino cualquier coincidencia entre todos los pares posibles. Con 23 personas se forman <span class="font-mono font-semibold text-tinta">253 pares</span> distintos para comparar.`
+            },
+            {
+                etiqueta: "🔢 Curiosidad numérica",
+                titulo: "El misterioso número 6174 (Constante de Kaprekar)",
+                consigna: `Elige cualquier número de 4 cifras (que no sean todas iguales), ordena sus dígitos de mayor a menor y réstale el número ordenado de menor a mayor. Si repites el proceso, ¿a qué número llegas siempre?`,
+                explicacion: `<strong class="text-tinta">Siempre llegas a 6174 en máximo 7 pasos:</strong> Por ejemplo, con <span class="font-mono text-tinta">3524</span>: <span class="font-mono text-tinta">5432 − 2345 = 3087</span> → <span class="font-mono text-tinta">8730 − 0378 = 8352</span> → <span class="font-mono text-tinta">8532 − 2358 = 6174</span>. Una vez ahí, <span class="font-mono text-tinta">7641 − 1467 = 6174</span> en bucle infinito.`
+            },
+            {
+                etiqueta: "🌍 Geometría esférica",
+                titulo: "¿Puede un triángulo tener tres ángulos rectos (90°)?",
+                consigna: `En el cuaderno aprendemos que los ángulos internos de un triángulo siempre suman <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">180°</span>. ¿Existe algún lugar donde puedas dibujar un triángulo con <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">270°</span>?`,
+                explicacion: `<strong class="text-tinta">Sí, sobre una esfera (como la Tierra):</strong> Si sales del Polo Norte hacia el sur hasta el Ecuador, giras <span class="font-mono text-tinta">90°</span> hacia el este, recorres un cuarto de la circunferencia terrestre y vuelves a subir <span class="font-mono text-tinta">90°</span> hacia el Polo Norte, habrás formado un triángulo con <strong class="text-tinta">tres ángulos de 90°</strong>.`
+            },
+            {
+                etiqueta: "♾️ Infinitos",
+                titulo: "El Hotel Infinito de Hilbert",
+                consigna: `Imagina un hotel con infinitas habitaciones numeradas (<span class="font-mono text-tinta">1, 2, 3...</span>) y todas están ocupadas. Llega un nuevo huésped pidiendo cuarto. ¿Se lo puede alojar sin echar a nadie?`,
+                explicacion: `<strong class="text-tinta">Sí, pidiendo a cada huésped que pase a la habitación siguiente (<span class="font-mono text-tinta">n → n + 1</span>):</strong> El de la 1 pasa a la 2, el de la 2 a la 3, y así sucesivamente. Como hay infinitas habitaciones, nadie se queda afuera y la habitación <span class="font-mono font-semibold text-tinta">1</span> queda libre para el recién llegado.`
+            },
+            {
+                etiqueta: "📄 Crecimiento exponencial",
+                titulo: "Doblar una hoja de papel 42 veces",
+                consigna: `Si pudieras doblar por la mitad una hoja común de papel (de apenas <span class="font-mono text-tinta">0,1 mm</span> de grosor) unas <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">42 veces</span> seguidas, ¿qué altura alcanzaría?`,
+                explicacion: `<strong class="text-tinta">Llegaría desde la Tierra hasta la Luna:</strong> En cada doblez el grosor se multiplica por 2 (<span class="font-mono text-tinta">2⁴² × 0,1 mm</span>), superando los <span class="font-mono font-semibold text-tinta">439.000 kilómetros</span>, más que los 384.400 km que nos separan de la Luna.`
             }
         ];
 
@@ -542,20 +711,93 @@
                 });
 
                 // -------------------------------------------------------------
-                // 2. BOTÓN DEL DESAFÍO DESTACADO
+                // 2. CARRUSEL DE CURIOSIDADES Y DESAFÍOS
                 // -------------------------------------------------------------
-                const btnDesafio = document.getElementById('btn-revelar-desafio');
-                const respuestaDesafio = document.getElementById('respuesta-desafio');
+                const carruselCuriosidades = document.getElementById('carrusel-curiosidades');
+                const btnCuriosidadPrev = document.getElementById('btn-curiosidad-prev');
+                const btnCuriosidadNext = document.getElementById('btn-curiosidad-next');
 
-                btnDesafio.addEventListener('click', () => {
-                    const estaOculta = respuestaDesafio.classList.contains('hidden');
-                    respuestaDesafio.classList.toggle('hidden');
-                    btnDesafio.textContent = estaOculta ? 'Ocultar explicación' : 'Ver explicación';
-                });
+                function avanzarCuriosidad(direccion = 1) {
+                    const primeraTarjeta = carruselCuriosidades.firstElementChild;
+                    if (!primeraTarjeta) return;
+                    const paso = primeraTarjeta.offsetWidth + 20; // ancho tarjeta + gap-5 (20px)
+
+                    // Si está al final y toca "siguiente", vuelve al inicio
+                    const alFinal = carruselCuriosidades.scrollLeft + carruselCuriosidades.clientWidth >= carruselCuriosidades.scrollWidth - 8;
+                    if (direccion > 0 && alFinal) {
+                        carruselCuriosidades.scrollTo({ left: 0, behavior: 'smooth' });
+                        return;
+                    }
+
+                    carruselCuriosidades.scrollBy({ left: paso * direccion, behavior: 'smooth' });
+                }
+
+                function renderizarCuriosidades() {
+                    carruselCuriosidades.innerHTML = '';
+
+                    CURIOSIDADES.forEach((item) => {
+                        const tarjeta = document.createElement('article');
+                        // w-[88%] en móvil permite ver asomar la siguiente tarjeta para invitar a deslizar
+                        tarjeta.className = 'snap-start shrink-0 w-[88%] md:w-[calc(50%-0.625rem)] bg-destacado-fondo border border-destacado-borde rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col justify-between cursor-pointer select-none';
+
+                        tarjeta.innerHTML = `
+                            <div class="space-y-3">
+                                <span class="inline-block px-3 py-1 rounded-lg bg-destacado-borde/50 text-tinta text-xs font-bold uppercase tracking-wider">
+                                    ${item.etiqueta}
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-tinta leading-snug">
+                                    ${item.titulo}
+                                </h3>
+                                <p class="text-sm sm:text-base text-tinta-suave leading-relaxed">
+                                    ${item.consigna}
+                                </p>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-destacado-borde/60">
+                                <button type="button" class="btn-toggle-curiosidad px-4 py-2.5 rounded-xl bg-destacado-btn hover:bg-destacado-btn-hover text-white text-sm font-semibold transition-colors shadow-sm">
+                                    Ver explicación
+                                </button>
+                                <div class="respuesta-curiosidad hidden mt-4 pt-4 border-t border-destacado-borde text-tinta-suave text-sm leading-relaxed select-text">
+                                    <p>${item.explicacion}</p>
+                                </div>
+                            </div>
+                        `;
+
+                        const btnToggle = tarjeta.querySelector('.btn-toggle-curiosidad');
+                        const cajaExplicacion = tarjeta.querySelector('.respuesta-curiosidad');
+
+                        btnToggle.addEventListener('click', (e) => {
+                            e.stopPropagation(); // Evita que al abrir la explicación también deslice la tarjeta
+                            const estaOculta = cajaExplicacion.classList.contains('hidden');
+                            cajaExplicacion.classList.toggle('hidden');
+                            btnToggle.textContent = estaOculta ? 'Ocultar explicación' : 'Ver explicación';
+                        });
+
+                        // Evita deslizar si el usuario está seleccionando texto dentro de la explicación
+                        cajaExplicacion.addEventListener('click', (e) => e.stopPropagation());
+
+                        // Al tocar/cliquear la tarjeta, avanza a la siguiente
+                        tarjeta.addEventListener('click', () => avanzarCuriosidad(1));
+
+                        carruselCuriosidades.appendChild(tarjeta);
+                    });
+                }
+
+                if (btnCuriosidadNext) {
+                    btnCuriosidadNext.addEventListener('click', () => avanzarCuriosidad(1));
+                }
+                if (btnCuriosidadPrev) {
+                    btnCuriosidadPrev.addEventListener('click', () => avanzarCuriosidad(-1));
+                }
+
+                renderizarCuriosidades();
 
                 // -------------------------------------------------------------
-                // 3. RENDERIZADO DE FILTROS Y ARTÍCULOS DEL BLOG
+                // 3. RENDERIZADO DE FILTROS Y CARRUSEL DE ARTÍCULOS DEL BLOG
                 // -------------------------------------------------------------
+                const btnArticulosPrev = document.getElementById('btn-articulos-prev');
+                const btnArticulosNext = document.getElementById('btn-articulos-next');
+
                 function obtenerCategoriasUnicas() {
                     const categorias = new Set(ARTICULOS.map(art => art.categoria));
                     return ['Todos', ...Array.from(categorias)];
@@ -593,6 +835,7 @@
                         return coincideCategoria && coincideTexto;
                     });
 
+                    contenedorArticulos.scrollLeft = 0;
                     contenedorArticulos.innerHTML = '';
 
                     if (filtrados.length === 0) {
@@ -603,7 +846,7 @@
 
                     filtrados.forEach(art => {
                         const tarjeta = document.createElement('article');
-                        tarjeta.className = 'bg-superficie rounded-3xl p-6 border border-borde shadow-sm hover:shadow-md hover:border-acento/40 transition-all flex flex-col justify-between cursor-pointer group';
+                        tarjeta.className = 'snap-start shrink-0 w-[88%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-superficie rounded-3xl p-6 border border-borde shadow-sm hover:shadow-md hover:border-acento/40 transition-all flex flex-col justify-between cursor-pointer group';
                         
                         tarjeta.innerHTML = `
                             <div>
@@ -630,6 +873,22 @@
 
                         tarjeta.addEventListener('click', () => abrirModal(art));
                         contenedorArticulos.appendChild(tarjeta);
+                    });
+                }
+
+                // Flechas de navegación del carrusel de artículos
+                if (btnArticulosNext) {
+                    btnArticulosNext.addEventListener('click', () => {
+                        const primeraTarjeta = contenedorArticulos.firstElementChild;
+                        if (!primeraTarjeta) return;
+                        contenedorArticulos.scrollBy({ left: primeraTarjeta.offsetWidth + 24, behavior: 'smooth' });
+                    });
+                }
+                if (btnArticulosPrev) {
+                    btnArticulosPrev.addEventListener('click', () => {
+                        const primeraTarjeta = contenedorArticulos.firstElementChild;
+                        if (!primeraTarjeta) return;
+                        contenedorArticulos.scrollBy({ left: -(primeraTarjeta.offsetWidth + 24), behavior: 'smooth' });
                     });
                 }
 
@@ -725,10 +984,6 @@
                     }
                     if (valor > 10000000) {
                         cajaResultado.innerHTML = '<span class="text-amber-400 font-medium">Para mantener la fluidez, prueba con un número menor a 10.000.000.</span>';
-                        return;
-                    }
-                    if (valor > 10000000) {
-                        cajaResultado.innerHTML = '<span class="text-amber-700 font-medium">Para mantener la fluidez, prueba con un número menor a 10.000.000.</span>';
                         return;
                     }
 
