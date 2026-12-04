@@ -55,33 +55,64 @@
     </script>
 </head>
 
-<body class="bg-papel text-tinta font-sans antialiased selection:bg-acento-claro selection:text-acento">
+<body class="bg-papel text-tinta font-sans antialiased selection:bg-acento-claro selection:text-acento min-h-screen flex flex-col">
 
     <!-- =======================================================================
          SECCIÓN 1: BARRA DE NAVEGACIÓN (HEADER)
-         Menú superior fijo. Permite moverse rápidamente por las secciones.
-         Puedes editar el nombre del sitio y los enlaces del menú aquí.
+         Menú superior fijo compartido por la portada y las 6 páginas de niveles.
+         Incluye el botón desplegable "Niveles" entre "Inicio" y "Curiosidad".
     ======================================================================== -->
-    <header class="sticky top-0 z-40 bg-superficie/90 backdrop-blur-md border-b border-borde">
+    <header id="barra-navegacion" class="sticky top-0 z-40 bg-superficie/90 backdrop-blur-md border-b border-borde transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 
                 <!-- Logo y Nombre del Sitio -->
-                <a href="#inicio" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-xl shadow-sm group-hover:bg-acento-hover transition-colors">
-                        <img class="w-10 h-10 rounded-xl" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div id="logo-caja" class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-xl shadow-sm group-hover:bg-acento-hover transition-colors overflow-hidden">
+                        <img class="w-10 h-10 rounded-xl object-cover" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden">∑</span>
                     </div>
                     <div>
                         <!-- EDITABLE: Nombre principal y subtítulo corto -->
                         <span class="block font-bold text-tinta leading-tight text-lg">Zona de Ecuaciones</span>
-                        <span class="block text-xs text-tinta-suave font-medium">Blog didáctico y recursos</span>
+                        <span id="subtitulo-header" class="block text-xs text-tinta-suave font-medium">Blog didáctico y recursos</span>
                     </div>
                 </a>
 
                 <!-- Enlaces de Navegación (Escritorio) -->
                 <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-tinta-suave">
                     <a href="#inicio" class="hover:text-acento transition-colors py-2">Inicio</a>
-                    <a href="#desafio" class="hover:text-acento transition-colors py-2">Curiosidad</a>
+
+                    <!-- Botón Desplegable de Niveles (Entre Inicio y Artículos) -->
+                    <div id="dropdown-niveles-wrapper" class="relative">
+                        <button 
+                            type="button"
+                            id="btn-dropdown-niveles" 
+                            aria-expanded="false" 
+                            aria-haspopup="true"
+                            class="inline-flex items-center gap-2 py-2 px-3 rounded-xl hover:bg-papel-oscuro hover:text-tinta transition-all focus:outline-none focus:ring-2 focus:ring-acento"
+                        >
+                            <span id="texto-btn-niveles">Secundaria</span>
+                            <svg id="icono-flecha-niveles" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Panel Desplegable con enlaces directos a nivel1.html ... nivel6.html -->
+                        <div 
+                            id="menu-dropdown-niveles" 
+                            class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-superficie border border-borde shadow-2xl p-2 z-50"
+                            role="menu"
+                        >
+                            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-tinta-suave/80 border-b border-borde/70 mb-1.5">
+                                Recorrido por niveles
+                            </div>
+                            <div id="lista-niveles-escritorio" class="space-y-1">
+                                <!-- Se genera automáticamente desde la lista ENLACES_NIVELES en JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
                     <a href="#blog" class="hover:text-acento transition-colors py-2">Artículos</a>
                     <a href="#herramientas" class="hover:text-acento transition-colors py-2">Herramientas</a>
                     <a href="#acerca" class="hover:text-acento transition-colors py-2">Sobre el proyecto</a>
@@ -97,23 +128,42 @@
         </div>
 
         <!-- Menú Desplegable para Celulares -->
-        <div id="menu-movil" class="hidden md:hidden bg-superficie border-t border-borde px-4 pt-2 pb-4 space-y-1 shadow-lg">
+        <div id="menu-movil" class="hidden md:hidden bg-superficie border-t border-borde px-4 pt-2 pb-4 space-y-1 shadow-lg max-h-[82vh] overflow-y-auto">
             <a href="#inicio" class="enlace-movil block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Inicio</a>
-            <a href="#desafio" class="enlace-movil block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Curiosidad destacada</a>
+
+            <!-- Submenú Desplegable de Niveles para Móvil -->
+            <div class="rounded-xl bg-papel/50 border border-borde/70 overflow-hidden">
+                <button 
+                    type="button" 
+                    id="btn-niveles-movil" 
+                    aria-expanded="false"
+                    class="w-full flex items-center justify-between px-3 py-2.5 text-base font-medium text-tinta hover:bg-papel-oscuro transition-colors"
+                >
+                    <span>Niveles (1 al 6)</span>
+                    <svg id="icono-flecha-niveles-movil" class="w-4 h-4 text-tinta-suave transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="lista-niveles-movil" class="hidden px-2 pb-2 space-y-1 border-t border-borde/60 pt-2">
+                    <!-- Se genera automáticamente desde la lista ENLACES_NIVELES en JavaScript -->
+                </div>
+            </div>
+
             <a href="#blog" class="enlace-movil block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Artículos y apuntes</a>
             <a href="#herramientas" class="enlace-movil block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Herramientas</a>
             <a href="#acerca" class="enlace-movil block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Sobre el proyecto</a>
         </div>
     </header>
 
-    <main>
+    <!-- =======================================================================
+         CONTENIDO PRINCIPAL DE LA PORTADA (INDEX.HTML)
+    ======================================================================== -->
+    <main id="vista-inicio" class="flex-1">
         <!-- ===================================================================
              SECCIÓN 2: PORTADA DE BIENVENIDA (HERO SECTION)
              Primera impresión del sitio. Presenta el propósito del blog.
-             Puedes editar el título, la descripción y la fórmula destacada.
         ==================================================================== -->
-        <!--<section id="inicio" class="relative overflow-hidden bg-superficie border-b border-borde" >  --> 
-		<section id="inicio" class="relative overflow-hidden bg-superficie border-b border-borde bg-cover bg-center" style="background-image: linear-gradient(to right, rgba(17, 19, 24, 0.92), rgba(28, 33, 43, 0.80)), url('imagenes/fondoportada.jpg');">
+        <section id="inicio" class="relative overflow-hidden bg-superficie border-b border-borde bg-cover bg-center" style="background-image: linear-gradient(to right, rgba(17, 19, 24, 0.92), rgba(28, 33, 43, 0.80)), url('imagenes/fondoportada.jpg');">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     
@@ -140,72 +190,20 @@
                             <a href="#blog" class="px-6 py-3 rounded-xl bg-acento text-white font-semibold hover:bg-acento-hover transition-all shadow-sm hover:shadow text-center">
                                 Explorar artículos
                             </a>
-                            <a href="#herramientas" class="px-6 py-3 rounded-xl bg-papel-oscuro text-tinta font-semibold hover:bg-borde/70 transition-all text-center">
-                                Ver herramientas
+                            <a href="nivel1.html" class="px-6 py-3 rounded-xl bg-papel-oscuro text-tinta border border-borde font-semibold hover:border-acento/50 hover:text-acento transition-all text-center">
+                                Comenzar por Nivel 1
                             </a>
                         </div>
                     </div>
 
-                    <!-- Columna derecha: Tarjeta visual decorativa (Identidad de Euler) -->
-			<!--	<div class="lg:col-span-5">
-                        <div class="bg-[#0B0E13] text-tinta rounded-3xl p-8 shadow-xl border border-borde relative overflow-hidden">
-                            <!-- Círculos decorativos de fondo -->
-                     <!--   <div class="absolute -top-12 -right-12 w-40 h-40 bg-acento/20 rounded-full blur-2xl"></div>
-                            <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-lab/20 rounded-full blur-2xl"></div>
-                            
-                            <p class="text-xs font-mono uppercase tracking-widest text-acento mb-4">Identidad destacada</p>
-                            <!-- EDITABLE: Fórmula o cita matemática -->
-                    <!--        <div class="font-mono text-3xl sm:text-4xl font-semibold text-center py-6 bg-white/5 rounded-2xl border border-borde mb-5 text-white">
-                                e<sup>iπ</sup> + 1 = 0
-                            </div>
-                            <p class="text-sm text-tinta-suave leading-relaxed">
-                                La identidad de Euler conecta cinco constantes fundamentales de la matemática en una sola expresión elegante: <span class="font-mono text-acento">e</span>, <span class="font-mono text-acento">i</span>, <span class="font-mono text-acento">π</span>, <span class="font-mono text-acento">1</span> y <span class="font-mono text-acento">0</span>.
-                            </p>
-                        </div> 
-                    </div>  -->
-
                 </div>
             </div>
         </section>
 
         <!-- ===================================================================
-             SECCIÓN 3: CARRUSEL DE CURIOSIDADES Y DESAFÍOS
-             Deslizable horizontalmente (táctil en móvil o con flechas en PC).
-             Se alimenta automáticamente desde la lista "CURIOSIDADES" en JS.
-        ==================================================================== -->
-        <section id="desafio" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-            <div class="flex items-center justify-between gap-4 mb-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-acento">Explora y resuelve</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-tinta">Curiosidades y Desafíos</h2>
-                </div>
-
-                <!-- Controles de desplazamiento (solo visibles en escritorio) -->
-                <div class="hidden md:flex items-center gap-2">
-                    <button id="btn-curiosidad-prev" aria-label="Curiosidad anterior" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta hover:border-acento/50 transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                    </button>
-                    <button id="btn-curiosidad-next" aria-label="Siguiente curiosidad" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta hover:border-acento/50 transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Contenedor deslizable horizontal -->
-            <div id="carrusel-curiosidades" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <!-- Las tarjetas de curiosidades se insertan desde JavaScript -->
-            </div>
-        </section>
-		
-        <!-- ===================================================================
-             SECCIÓN 4: BLOG DE CONTENIDOS Y ARTÍCULOS
-             El corazón del sitio. Los artículos se generan automáticamente
-             desde la lista "ARTICULOS" en el bloque <script> al final del archivo.
-             Deslizable horizontalmente en cualquier categoría seleccionada.
+             SECCIÓN 3: BLOG DE CONTENIDOS, ARTÍCULOS Y DESAFÍOS
+             El corazón del sitio. Los artículos y desafíos se generan
+             automáticamente desde la lista "ARTICULOS" en el bloque <script>.
         ==================================================================== -->
         <section id="blog" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -320,8 +318,6 @@
 
         <!-- ===================================================================
              SECCIÓN 6: SOBRE EL PROYECTO (ACERCA DE)
-             Espacio personal para contar quién lleva adelante el blog,
-             el enfoque pedagógico y cómo contactarte.
         ==================================================================== -->
         <section id="acerca" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="bg-superficie rounded-3xl p-8 sm:p-10 border border-borde shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -329,11 +325,11 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta">Sobre este espacio</h2>
                     <!-- EDITABLE: Descripción del autor o propósito educativo -->
                     <p class="text-tinta-suave leading-relaxed">
-                        Este sitio nace como un repositorio vivo y en constante crecimiento. La idea es ir sumando explicaciones claras, problemas abiertos, curiosidades históricas y recursos digitales que sirvan tanto a estudiantes como a docentes.
+                        Este sitio nace como un repositorio vivo y en constante crecimiento. La idea es ir sumando explicaciones claras, problemas abiertos, curiosidades históricas y recursos digitales que sirvan tanto a estudiantes y sus familias como a docentes.
                     </p>
                     <p class="text-tinta-suave leading-relaxed">
                         Cada publicación está diseñada para fomentar el pensamiento crítico y mostrar que la matemática es mucho más que memorizar fórmulas: es una forma de observar patrones y resolver problemas.
-                    </p>
+                    Gracias por utilizar nuestra página, esperamos que disfrutes de ella.</p>
                 </div>
                 <div class="md:col-span-4 bg-acento-claro rounded-2xl p-6 border border-acento/20 space-y-3">
                     <h3 class="font-bold text-tinta">¿Tienes alguna sugerencia?</h3>
@@ -351,13 +347,15 @@
 
     <!-- =======================================================================
          SECCIÓN 7: PIE DE PÁGINA (FOOTER)
-         Información de cierre, derechos y enlaces rápidos.
+         Compartido por index.html y por cada archivo nivel1.html ... nivel6.html.
     ======================================================================== -->
-    <footer class="bg-[#0B0E13] text-tinta-suave border-t border-borde py-10">
+    <footer class="bg-[#0B0E13] text-tinta-suave border-t border-borde py-10 mt-auto">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
-            <div class="flex items-center gap-2">
-			 <img class="w-10 h-10 rounded-xl" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones">
-             
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-lg overflow-hidden">
+                    <img class="w-10 h-10 rounded-xl object-cover" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden">∑</span>
+                </div>
                 <!-- EDITABLE: Nombre en el pie de página -->
                 <span class="text-tinta font-semibold">Zona de Ecuaciones</span>
             </div>
@@ -366,30 +364,29 @@
     </footer>
 
     <!-- =======================================================================
-         SECCIÓN 8: VENTANA MODAL DE LECTURA (LECTOR DE ARTÍCULOS)
-         Permite leer cualquier artículo completo sin salir de la página.
-         No hace falta editar esta sección salvo que quieras cambiar el diseño.
+         SECCIÓN 8: VENTANA MODAL DE LECTURA (LECTOR DE ARTÍCULOS Y UNIDADES)
+         Permite leer cualquier artículo o unidad de nivel sin perder el lugar.
     ======================================================================== -->
     <div id="modal-articulo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="bg-superficie rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-borde">
+        <div id="modal-caja" class="bg-superficie rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-borde">
             <!-- Cabecera del modal -->
             <div class="px-6 py-4 border-b border-borde flex justify-between items-center bg-papel/80">
                 <div class="flex items-center gap-2">
                     <span id="modal-categoria" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-acento-claro text-acento"></span>
                     <span id="modal-fecha" class="text-xs text-tinta-suave font-medium"></span>
                 </div>
-                <button id="btn-cerrar-modal" aria-label="Cerrar artículo" class="p-2 rounded-xl text-tinta-suave hover:text-tinta hover:bg-papel-oscuro transition-colors">
+                <button id="btn-cerrar-modal" aria-label="Cerrar lectura" class="p-2 rounded-xl text-tinta-suave hover:text-tinta hover:bg-papel-oscuro transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
-            <!-- Contenido desplazable del artículo -->
+            <!-- Contenido desplazable -->
             <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
                 <h3 id="modal-titulo" class="text-2xl sm:text-3xl font-extrabold text-tinta leading-tight"></h3>
                 <div id="modal-contenido" class="text-tinta-suave leading-relaxed space-y-4 text-base">
-                    <!-- Aquí se inyecta el HTML del artículo seleccionado -->
+                    <!-- Aquí se inyecta el HTML del artículo o unidad seleccionada -->
                 </div>
             </div>
 
@@ -403,21 +400,17 @@
     </div>
 
     <!-- =======================================================================
-         SECCIÓN 9: SCRIPTS Y CONTENIDO EDITABLE (EL MOTOR DEL BLOG)
+         SECCIÓN 9: SCRIPTS Y CONTENIDO EDITABLE (EL MOTOR DEL SITIO)
          
          GUÍA RÁPIDA PARA ACTUALIZAR TU BLOG:
-         1. Para publicar un artículo nuevo: ve a "ZONA EDITABLE A" y agrega
-            un nuevo bloque { ... } al principio de la lista ARTICULOS.
-         2. Para sumar una herramienta nueva: ve a "ZONA EDITABLE B" y agrega
-            un nuevo bloque { ... } a la lista HERRAMIENTAS.
-         3. Para sumar una curiosidad deslizable: ve a "ZONA EDITABLE C".
+         1. ZONA EDITABLE A: Artículos, curiosidades y desafíos del blog.
+         2. ZONA EDITABLE B: Herramientas recomendadas.
+         3. ZONA EDITABLE C: Páginas de Niveles (Nivel 1 al Nivel 6 con Neón).
     ======================================================================== -->
     <script>
         /* =====================================================================
-           ZONA EDITABLE A: BASE DE DATOS DE ARTÍCULOS DEL BLOG
+           ZONA EDITABLE A: BASE DE DATOS DE ARTÍCULOS, CURIOSIDADES Y DESAFÍOS
            Copia un bloque completo (desde { hasta },) para sumar una entrada.
-           Puedes usar etiquetas HTML simples como <p>, <strong>, <ul>, <li>
-           o <code class="font-mono bg-slate-100 px-1 rounded"> en "contenido".
         ===================================================================== */
         const ARTICULOS = [
             {
@@ -427,20 +420,14 @@
                 fecha: "Diciembre 2026",
                 tiempoLectura: "3 min",
                 resumen: "Cómo una simple regla de suma describe espirales en girasoles, caracoles y piñas de pino.",
-				// EDITABLE: Reemplaza esta URL por el nombre exacto de tu imagen (ej: "fibonacci.jpg")
                 imagenFondo: "imagenes/fibonacci.png",
                 contenido: `
-								
                     <p>La sucesión de Fibonacci comienza con los números <strong class="font-mono text-tinta">0</strong> y <strong class="font-mono text-tinta">1</strong>. A partir de ahí, cada término se obtiene sumando los dos anteriores: <span class="font-mono bg-papel-oscuro text-tinta px-2 py-0.5 rounded">0, 1, 1, 2, 3, 5, 8, 13, 21, 34...</span></p>
                     <p>Lo fascinante no es solo su simplicidad algebraica, sino la frecuencia con la que aparece en sistemas biológicos. Las semillas de un girasol, por ejemplo, se organizan en espirales cuyo número casi siempre corresponde a términos consecutivos de esta sucesión.</p>
                     <div class="p-4 rounded-2xl bg-acento-claro border border-acento/20 text-tinta">
                         <strong>Dato clave:</strong> Si divides un término por el anterior (por ejemplo, 34 / 21), el resultado se acerca cada vez más al <em>número áureo</em> (<span class="font-mono">φ ≈ 1,61803...</span>).
                     </div>
-                    <p>Esta disposición permite a las plantas aprovechar al máximo la luz solar y empaquetar la mayor cantidad de semillas sin dejar huecos.
-					<p></p>
-					<a href="https://w.wiki/8Lyi" target="_blank" rel="noopener noreferrer">
-					<img src="imagenes/ODF.png" alt="Ir a Wikipedia" width="32" height="32">
-					</a></p>
+                    <p>Esta disposición permite a las plantas aprovechar al máximo la luz solar y empaquetar la mayor cantidad de semillas sin dejar huecos.</p>
                 `
             },
             {
@@ -450,7 +437,7 @@
                 fecha: "Noviembre 2026",
                 tiempoLectura: "4 min",
                 resumen: "Una explicación intuitiva más allá de la regla escolar, usando la relación entre multiplicación y división.",
-				imagenFondo: "imagenes/trigoajedrez.jpg",
+                imagenFondo: "imagenes/trigoajedrez.jpg",
                 contenido: `
                     <p>Muchas veces aprendemos que "no se puede dividir por cero" como si fuera una prohibición arbitraria. Sin embargo, tiene una razón lógica muy clara.</p>
                     <p>Recordemos qué significa dividir: decir que <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">12 ÷ 3 = 4</span> es exactamente lo mismo que afirmar que <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">4 × 3 = 12</span>.</p>
@@ -557,7 +544,7 @@
                 tiempoLectura: "4 min",
                 resumen: "Un famoso acertijo de probabilidad que confundió incluso a matemáticos profesionales y demuestra cómo la información cambia las chances.",
                 imagenFondo: "imagenes/montyhall.jpeg",
-				contenido: `
+                contenido: `
                     <p>Imagina un concurso televisivo con <strong class="font-mono text-tinta">3 puertas</strong>: detrás de una hay un auto y detrás de las otras dos hay cabras. Eliges una puerta (por ejemplo, la 1).</p>
                     <p>El presentador, que sabe dónde está el premio, abre una de las puertas restantes (digamos la 3) mostrando una cabra, y te pregunta: <strong class="text-tinta">¿mantienes tu elección o cambias a la puerta 2?</strong></p>
                     <div class="p-4 rounded-2xl bg-acento-claro border border-acento/20 text-tinta">
@@ -585,13 +572,127 @@
                 fecha: "Diciembre 2026",
                 tiempoLectura: "4 min",
                 resumen: "Cómo duplicar una cantidad 64 veces seguidas produce un número tan colosal que supera la producción mundial de siglos.",
-				imagenFondo: "imagenes/trigoajedrez.jpg",
+                imagenFondo: "imagenes/trigoajedrez.jpg",
                 contenido: `
                     <p>Cuenta la leyenda que el inventor del ajedrez pidió como recompensa <strong class="font-mono text-tinta">1 grano de trigo</strong> por la primera casilla del tablero, <strong class="font-mono text-tinta">2</strong> por la segunda, <strong class="font-mono text-tinta">4</strong> por la tercera, duplicando la cantidad en cada una de las 64 casillas.</p>
                     <p>Al principio parece un pedido humilde, pero el crecimiento exponencial (<span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">2⁶⁴ − 1</span>) alcanza exactamente <strong class="font-mono text-tinta">18.446.744.073.709.551.615</strong> granos.</p>
                     <ul class="list-disc pl-5 space-y-2">
                         <li>Esa cantidad equivale a más de <strong class="text-tinta">1.000 años</strong> de la cosecha mundial actual de trigo.</li>
                     </ul>
+                `
+            },
+            {
+                id: 12,
+                titulo: "¿Por qué la suma de los primeros números impares siempre da un cuadrado perfecto?",
+                categoria: "Desafíos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "2 min",
+                resumen: "Observa la secuencia 1, 1+3, 1+3+5... y descubre cuánto suma el conjunto de los primeros 100 números impares.",
+                contenido: `
+                    <p>Observa esta secuencia: <span class="font-mono bg-papel-oscuro px-2 py-0.5 rounded border border-borde text-tinta">1 = 1²</span>, <span class="font-mono bg-papel-oscuro px-2 py-0.5 rounded border border-borde text-tinta">1 + 3 = 4 = 2²</span>, <span class="font-mono bg-papel-oscuro px-2 py-0.5 rounded border border-borde text-tinta">1 + 3 + 5 = 9 = 3²</span>... ¿Cuánto dará la suma de los primeros 100 números impares?</p>
+                    <div class="pt-2">
+                        <button type="button" class="btn-toggle-explicacion px-4 py-2.5 rounded-xl bg-acento hover:bg-acento-hover text-white text-sm font-semibold transition-colors">
+                            Ver explicación
+                        </button>
+                        <div class="hidden mt-4 p-4 rounded-2xl bg-papel-oscuro border border-borde text-tinta-suave text-sm leading-relaxed">
+                            <strong class="text-tinta">Explicación visual:</strong> Si imaginas un cuadrado de 1×1 y le agregas una "L" de 3 cuadraditos alrededor, formas un cuadrado de 2×2. Cada nuevo número impar completa exactamente la siguiente capa. Por lo tanto, la suma de los primeros <span class="font-mono font-semibold text-tinta">100</span> impares es <span class="font-mono font-semibold text-tinta">100² = 10.000</span>.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 13,
+                titulo: "La paradoja del cumpleaños",
+                categoria: "Desafíos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "2 min",
+                resumen: "¿Cuántas personas hacen falta en una sala para que haya más de un 50% de probabilidad de coincidir en el cumpleaños?",
+                contenido: `
+                    <p>En una sala con solo <span class="font-mono bg-papel-oscuro px-2 py-0.5 rounded border border-borde text-tinta">23 personas</span>, ¿qué probabilidad dirías que hay de que al menos dos cumplan años el mismo día?</p>
+                    <div class="pt-2">
+                        <button type="button" class="btn-toggle-explicacion px-4 py-2.5 rounded-xl bg-acento hover:bg-acento-hover text-white text-sm font-semibold transition-colors">
+                            Ver explicación
+                        </button>
+                        <div class="hidden mt-4 p-4 rounded-2xl bg-papel-oscuro border border-borde text-tinta-suave text-sm leading-relaxed">
+                            <strong class="text-tinta">Más del 50% (exactamente 50,7%):</strong> No estamos buscando que alguien cumpla el <em>mismo día que tú</em>, sino cualquier coincidencia entre todos los pares posibles. Con 23 personas se forman <span class="font-mono font-semibold text-tinta">253 pares</span> distintos para comparar.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 14,
+                titulo: "El misterioso número 6174 (Constante de Kaprekar)",
+                categoria: "Desafíos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "2 min",
+                resumen: "Un sencillo truco de ordenar cifras y restar que siempre termina atrapado en el mismo número de cuatro dígitos.",
+                contenido: `
+                    <p>Elige cualquier número de 4 cifras (que no sean todas iguales), ordena sus dígitos de mayor a menor y réstale el número ordenado de menor a mayor. Si repites el proceso, ¿a qué número llegas siempre?</p>
+                    <div class="pt-2">
+                        <button type="button" class="btn-toggle-explicacion px-4 py-2.5 rounded-xl bg-acento hover:bg-acento-hover text-white text-sm font-semibold transition-colors">
+                            Ver explicación
+                        </button>
+                        <div class="hidden mt-4 p-4 rounded-2xl bg-papel-oscuro border border-borde text-tinta-suave text-sm leading-relaxed">
+                            <strong class="text-tinta">Siempre llegas a 6174 en máximo 7 pasos:</strong> Por ejemplo, con <span class="font-mono text-tinta">3524</span>: <span class="font-mono text-tinta">5432 − 2345 = 3087</span> → <span class="font-mono text-tinta">8730 − 0378 = 8352</span> → <span class="font-mono text-tinta">8532 − 2358 = 6174</span>. Una vez ahí, <span class="font-mono text-tinta">7641 − 1467 = 6174</span> en bucle infinito.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 15,
+                titulo: "¿Puede un triángulo tener tres ángulos rectos (90°)?",
+                categoria: "Desafíos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "2 min",
+                resumen: "Cómo salir de la hoja plana permite dibujar triángulos cuyos ángulos internos suman 270° en lugar de 180°.",
+                contenido: `
+                    <p>En el cuaderno aprendemos que los ángulos internos de un triángulo siempre suman <span class="font-mono bg-papel-oscuro px-2 py-0.5 rounded border border-borde text-tinta">180°</span>. ¿Existe algún lugar donde puedas dibujar un triángulo con <span class="font-mono bg-papel-oscuro px-2 py-0.5 rounded border border-borde text-tinta">270°</span>?</p>
+                    <div class="pt-2">
+                        <button type="button" class="btn-toggle-explicacion px-4 py-2.5 rounded-xl bg-acento hover:bg-acento-hover text-white text-sm font-semibold transition-colors">
+                            Ver explicación
+                        </button>
+                        <div class="hidden mt-4 p-4 rounded-2xl bg-papel-oscuro border border-borde text-tinta-suave text-sm leading-relaxed">
+                            <strong class="text-tinta">Sí, sobre una esfera (como la Tierra):</strong> Si sales del Polo Norte hacia el sur hasta el Ecuador, giras <span class="font-mono text-tinta">90°</span> hacia el este, recorres un cuarto de la circunferencia terrestre y vuelves a subir <span class="font-mono text-tinta">90°</span> hacia el Polo Norte, habrás formado un triángulo con <strong class="text-tinta">tres ángulos de 90°</strong>.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 16,
+                titulo: "El Hotel Infinito de Hilbert",
+                categoria: "Desafíos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "3 min",
+                resumen: "Un hotel con infinitas habitaciones totalmente lleno que, sin embargo, siempre tiene lugar para nuevos huéspedes.",
+                contenido: `
+                    <p>Imagina un hotel con infinitas habitaciones numeradas (<span class="font-mono text-tinta">1, 2, 3...</span>) y todas están ocupadas. Llega un nuevo huésped pidiendo cuarto. ¿Se lo puede alojar sin echar a nadie?</p>
+                    <div class="pt-2">
+                        <button type="button" class="btn-toggle-explicacion px-4 py-2.5 rounded-xl bg-acento hover:bg-acento-hover text-white text-sm font-semibold transition-colors">
+                            Ver explicación
+                        </button>
+                        <div class="hidden mt-4 p-4 rounded-2xl bg-papel-oscuro border border-borde text-tinta-suave text-sm leading-relaxed">
+                            <strong class="text-tinta">Sí, pidiendo a cada huésped que pase a la habitación siguiente (<span class="font-mono text-tinta">n → n + 1</span>):</strong> El de la 1 pasa a la 2, el de la 2 a la 3, y así sucesivamente. Como hay infinitas habitaciones, nadie se queda afuera y la habitación <span class="font-mono font-semibold text-tinta">1</span> queda libre para el recién llegado.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 17,
+                titulo: "Doblar una hoja de papel 42 veces",
+                categoria: "Desafíos",
+                fecha: "Diciembre 2026",
+                tiempoLectura: "2 min",
+                resumen: "El poder oculto del crecimiento exponencial: de una décima de milímetro a la distancia entre la Tierra y la Luna.",
+                contenido: `
+                    <p>Si pudieras doblar por la mitad una hoja común de papel (de apenas <span class="font-mono text-tinta">0,1 mm</span> de grosor) unas <span class="font-mono bg-papel-oscuro px-2 py-0.5 rounded border border-borde text-tinta">42 veces</span> seguidas, ¿qué altura alcanzaría?</p>
+                    <div class="pt-2">
+                        <button type="button" class="btn-toggle-explicacion px-4 py-2.5 rounded-xl bg-acento hover:bg-acento-hover text-white text-sm font-semibold transition-colors">
+                            Ver explicación
+                        </button>
+                        <div class="hidden mt-4 p-4 rounded-2xl bg-papel-oscuro border border-borde text-tinta-suave text-sm leading-relaxed">
+                            <strong class="text-tinta">Llegaría desde la Tierra hasta la Luna:</strong> En cada doblez el grosor se multiplica por 2 (<span class="font-mono text-tinta">2⁴² × 0,1 mm</span>), superando los <span class="font-mono font-semibold text-tinta">439.000 kilómetros</span>, más que los 384.400 km que nos separan de la Luna.
+                        </div>
+                    </div>
                 `
             }
         ];
@@ -632,69 +733,51 @@
         ];
 
         /* =====================================================================
-           ZONA EDITABLE C: CARRUSEL DE CURIOSIDADES Y DESAFÍOS
-           Copia un bloque { ... } para agregar una nueva tarjeta deslizable.
+           ZONA EDITABLE C: ENLACES A LOS ARCHIVOS INDEPENDIENTES DE CADA NIVEL
+           Cada opción apunta a su propio archivo HTML (nivel1.html a nivel6.html)
+           con su color Neón identificatorio.
         ===================================================================== */
-        const CURIOSIDADES = [
-            {
-                etiqueta: "💡 Desafío destacado",
-                titulo: "¿Por qué la suma de los primeros números impares siempre da un cuadrado perfecto?",
-                consigna: `Observa esta secuencia: <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 = 1²</span>, <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 + 3 = 4 = 2²</span>, <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">1 + 3 + 5 = 9 = 3²</span>... ¿Cuánto dará la suma de los primeros 100 números impares?`,
-                explicacion: `<strong class="text-tinta">Explicación visual:</strong> Si imaginas un cuadrado de 1×1 y le agregas una "L" de 3 cuadraditos alrededor, formas un cuadrado de 2×2. Cada nuevo número impar completa exactamente la siguiente capa. Por lo tanto, la suma de los primeros <span class="font-mono font-semibold text-tinta">100</span> impares es <span class="font-mono font-semibold text-tinta">100² = 10.000</span>.`
-            },
-            {
-                etiqueta: "🎲 Probabilidad",
-                titulo: "La paradoja del cumpleaños",
-                consigna: `En una sala con solo <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">23 personas</span>, ¿qué probabilidad dirías que hay de que al menos dos cumplan años el mismo día?`,
-                explicacion: `<strong class="text-tinta">Más del 50% (exactamente 50,7%):</strong> No estamos buscando que alguien cumpla el <em>mismo día que tú</em>, sino cualquier coincidencia entre todos los pares posibles. Con 23 personas se forman <span class="font-mono font-semibold text-tinta">253 pares</span> distintos para comparar.`
-            },
-            {
-                etiqueta: "🔢 Curiosidad numérica",
-                titulo: "El misterioso número 6174 (Constante de Kaprekar)",
-                consigna: `Elige cualquier número de 4 cifras (que no sean todas iguales), ordena sus dígitos de mayor a menor y réstale el número ordenado de menor a mayor. Si repites el proceso, ¿a qué número llegas siempre?`,
-                explicacion: `<strong class="text-tinta">Siempre llegas a 6174 en máximo 7 pasos:</strong> Por ejemplo, con <span class="font-mono text-tinta">3524</span>: <span class="font-mono text-tinta">5432 − 2345 = 3087</span> → <span class="font-mono text-tinta">8730 − 0378 = 8352</span> → <span class="font-mono text-tinta">8532 − 2358 = 6174</span>. Una vez ahí, <span class="font-mono text-tinta">7641 − 1467 = 6174</span> en bucle infinito.`
-            },
-            {
-                etiqueta: "🌍 Geometría esférica",
-                titulo: "¿Puede un triángulo tener tres ángulos rectos (90°)?",
-                consigna: `En el cuaderno aprendemos que los ángulos internos de un triángulo siempre suman <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">180°</span>. ¿Existe algún lugar donde puedas dibujar un triángulo con <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">270°</span>?`,
-                explicacion: `<strong class="text-tinta">Sí, sobre una esfera (como la Tierra):</strong> Si sales del Polo Norte hacia el sur hasta el Ecuador, giras <span class="font-mono text-tinta">90°</span> hacia el este, recorres un cuarto de la circunferencia terrestre y vuelves a subir <span class="font-mono text-tinta">90°</span> hacia el Polo Norte, habrás formado un triángulo con <strong class="text-tinta">tres ángulos de 90°</strong>.`
-            },
-            {
-                etiqueta: "♾️ Infinitos",
-                titulo: "El Hotel Infinito de Hilbert",
-                consigna: `Imagina un hotel con infinitas habitaciones numeradas (<span class="font-mono text-tinta">1, 2, 3...</span>) y todas están ocupadas. Llega un nuevo huésped pidiendo cuarto. ¿Se lo puede alojar sin echar a nadie?`,
-                explicacion: `<strong class="text-tinta">Sí, pidiendo a cada huésped que pase a la habitación siguiente (<span class="font-mono text-tinta">n → n + 1</span>):</strong> El de la 1 pasa a la 2, el de la 2 a la 3, y así sucesivamente. Como hay infinitas habitaciones, nadie se queda afuera y la habitación <span class="font-mono font-semibold text-tinta">1</span> queda libre para el recién llegado.`
-            },
-            {
-                etiqueta: "📄 Crecimiento exponencial",
-                titulo: "Doblar una hoja de papel 42 veces",
-                consigna: `Si pudieras doblar por la mitad una hoja común de papel (de apenas <span class="font-mono text-tinta">0,1 mm</span> de grosor) unas <span class="font-mono bg-superficie px-2 py-0.5 rounded border border-destacado-borde text-tinta">42 veces</span> seguidas, ¿qué altura alcanzaría?`,
-                explicacion: `<strong class="text-tinta">Llegaría desde la Tierra hasta la Luna:</strong> En cada doblez el grosor se multiplica por 2 (<span class="font-mono text-tinta">2⁴² × 0,1 mm</span>), superando los <span class="font-mono font-semibold text-tinta">439.000 kilómetros</span>, más que los 384.400 km que nos separan de la Luna.`
-            }
+        const ENLACES_NIVELES = [
+            { id: 1, nombre: "Nivel 1", subtitulo: "Fundamentos Numéricos y Operaciones", color: "#06B6D4", archivo: "nivel1.html" },
+            { id: 2, nombre: "Nivel 2", subtitulo: "Lenguaje Algebraico y Proporcionalidad", color: "#10B981", archivo: "nivel2.html" },
+            { id: 3, nombre: "Nivel 3", subtitulo: "Geometría Plana y Funciones Lineales", color: "#84CC16", archivo: "nivel3.html" },
+            { id: 4, nombre: "Nivel 4", subtitulo: "Sistemas, Cuadráticas y Polinomios", color: "#F97316", archivo: "nivel4.html" },
+            { id: 5, nombre: "Nivel 5", subtitulo: "Trigonometría, Logaritmos y Probabilidad", color: "#EC4899", archivo: "nivel5.html" },
+            { id: 6, nombre: "Nivel 6", subtitulo: "Límites, Derivadas e Introducción al Cálculo", color: "#A855F7", archivo: "nivel6.html" }
         ];
 
         /* =====================================================================
-           ZONA DE LÓGICA (MOTOR DE LA PÁGINA)
-           Gestiona la renderización de tarjetas, filtros, buscador, modal
-           y la herramienta de números primos. Normalmente no necesitas
-           modificar esta parte salvo que quieras añadir nuevas funciones.
+           ZONA DE LÓGICA (MOTOR DE LA PORTADA INDEX.HTML)
         ===================================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             try {
-                // Estado actual de los filtros del blog
+                // Estado general
                 let categoriaActiva = 'Todos';
                 let textoBusqueda = '';
 
-                // Referencias a elementos del DOM
+                // Referencias al desplegable de Niveles (Escritorio y Móvil)
+                const dropdownWrapper = document.getElementById('dropdown-niveles-wrapper');
+                const btnDropdownNiveles = document.getElementById('btn-dropdown-niveles');
+                const menuDropdownNiveles = document.getElementById('menu-dropdown-niveles');
+                const iconoFlechaNiveles = document.getElementById('icono-flecha-niveles');
+                const listaNivelesEscritorio = document.getElementById('lista-niveles-escritorio');
+
+                const btnMenuMovil = document.getElementById('btn-menu-movil');
+                const menuMovil = document.getElementById('menu-movil');
+                const btnNivelesMovil = document.getElementById('btn-niveles-movil');
+                const listaNivelesMovil = document.getElementById('lista-niveles-movil');
+                const iconoFlechaNivelesMovil = document.getElementById('icono-flecha-niveles-movil');
+
+                // Referencias a elementos del blog y herramientas
                 const contenedorArticulos = document.getElementById('contenedor-articulos');
                 const contenedorFiltros = document.getElementById('contenedor-filtros');
                 const mensajeSinResultados = document.getElementById('mensaje-sin-resultados');
                 const inputBusqueda = document.getElementById('input-busqueda');
                 const contenedorHerramientas = document.getElementById('contenedor-herramientas');
-                
-                // Elementos del Modal de lectura
+
+                // Referencias al Modal de lectura
                 const modal = document.getElementById('modal-articulo');
+                const modalCaja = document.getElementById('modal-caja');
                 const modalTitulo = document.getElementById('modal-titulo');
                 const modalCategoria = document.getElementById('modal-categoria');
                 const modalFecha = document.getElementById('modal-fecha');
@@ -705,113 +788,112 @@
                 // Año automático en el footer
                 document.getElementById('anio-actual').textContent = new Date().getFullYear();
 
+                // Utilidad para convertir hex (#RRGGBB) a rgba(r, g, b, alpha)
+                function hexARgba(hex, alpha) {
+                    const limpio = hex.replace('#', '');
+                    const r = parseInt(limpio.substring(0, 2), 16);
+                    const g = parseInt(limpio.substring(2, 4), 16);
+                    const b = parseInt(limpio.substring(4, 6), 16);
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                }
+
                 // -------------------------------------------------------------
-                // 1. MENÚ MÓVIL
+                // 1. MENÚ DESPLEGABLE DE NIVELES (ENLACES A ARCHIVOS HTML)
                 // -------------------------------------------------------------
-                const btnMenuMovil = document.getElementById('btn-menu-movil');
-                const menuMovil = document.getElementById('menu-movil');
-                
+                function abrirOCerrarDropdownEscritorio(forzarEstado = null) {
+                    const estaAbierto = !menuDropdownNiveles.classList.contains('hidden');
+                    const nuevoEstado = forzarEstado !== null ? forzarEstado : !estaAbierto;
+
+                    menuDropdownNiveles.classList.toggle('hidden', !nuevoEstado);
+                    btnDropdownNiveles.setAttribute('aria-expanded', String(nuevoEstado));
+                    iconoFlechaNiveles.classList.toggle('rotate-180', nuevoEstado);
+                }
+
+                btnDropdownNiveles.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    abrirOCerrarDropdownEscritorio();
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdownWrapper.contains(e.target)) {
+                        abrirOCerrarDropdownEscritorio(false);
+                    }
+                });
+
                 btnMenuMovil.addEventListener('click', () => {
                     menuMovil.classList.toggle('hidden');
                 });
 
-                // Cerrar menú móvil al tocar un enlace
                 document.querySelectorAll('.enlace-movil').forEach(enlace => {
                     enlace.addEventListener('click', () => {
                         menuMovil.classList.add('hidden');
                     });
                 });
 
-                // -------------------------------------------------------------
-                // 2. CARRUSEL DE CURIOSIDADES Y DESAFÍOS
-                // -------------------------------------------------------------
-                const carruselCuriosidades = document.getElementById('carrusel-curiosidades');
-                const btnCuriosidadPrev = document.getElementById('btn-curiosidad-prev');
-                const btnCuriosidadNext = document.getElementById('btn-curiosidad-next');
+                btnNivelesMovil.addEventListener('click', () => {
+                    const estaOculto = listaNivelesMovil.classList.contains('hidden');
+                    listaNivelesMovil.classList.toggle('hidden');
+                    btnNivelesMovil.setAttribute('aria-expanded', String(estaOculto));
+                    iconoFlechaNivelesMovil.classList.toggle('rotate-180', estaOculto);
+                });
 
-                function avanzarCuriosidad(direccion = 1) {
-                    const primeraTarjeta = carruselCuriosidades.firstElementChild;
-                    if (!primeraTarjeta) return;
-                    const paso = primeraTarjeta.offsetWidth + 20; // ancho tarjeta + gap-5 (20px)
+                function renderizarOpcionesNivelesMenu() {
+                    listaNivelesEscritorio.innerHTML = '';
+                    listaNivelesMovil.innerHTML = '';
 
-                    // Si está al final y toca "siguiente", vuelve al inicio
-                    const alFinal = carruselCuriosidades.scrollLeft + carruselCuriosidades.clientWidth >= carruselCuriosidades.scrollWidth - 8;
-                    if (direccion > 0 && alFinal) {
-                        carruselCuriosidades.scrollTo({ left: 0, behavior: 'smooth' });
-                        return;
-                    }
+                    ENLACES_NIVELES.forEach((nivel) => {
+                        // Enlace para escritorio
+                        const linkPC = document.createElement('a');
+                        linkPC.href = nivel.archivo;
+                        linkPC.setAttribute('role', 'menuitem');
+                        linkPC.className = 'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all group border border-transparent';
 
-                    carruselCuriosidades.scrollBy({ left: paso * direccion, behavior: 'smooth' });
-                }
-
-                function renderizarCuriosidades() {
-                    carruselCuriosidades.innerHTML = '';
-
-                    CURIOSIDADES.forEach((item) => {
-                        const tarjeta = document.createElement('article');
-                        // w-[88%] en móvil permite ver asomar la siguiente tarjeta para invitar a deslizar
-                        tarjeta.className = 'snap-start shrink-0 w-[88%] md:w-[calc(50%-0.625rem)] bg-destacado-fondo border border-destacado-borde rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col justify-between cursor-pointer select-none';
-
-                        tarjeta.innerHTML = `
-                            <div class="space-y-3">
-                                <span class="inline-block px-3 py-1 rounded-lg bg-destacado-borde/50 text-tinta text-xs font-bold uppercase tracking-wider">
-                                    ${item.etiqueta}
-                                </span>
-                                <h3 class="text-lg sm:text-xl font-bold text-tinta leading-snug">
-                                    ${item.titulo}
-                                </h3>
-                                <p class="text-sm sm:text-base text-tinta-suave leading-relaxed">
-                                    ${item.consigna}
-                                </p>
+                        linkPC.innerHTML = `
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${nivel.color}; box-shadow: 0 0 10px ${hexARgba(nivel.color, 0.75)};"></span>
+                            <div class="min-w-0 flex-1">
+                                <span class="block text-sm font-bold leading-tight text-tinta">${nivel.nombre}</span>
+                                <span class="block text-xs text-tinta-suave truncate">${nivel.subtitulo}</span>
                             </div>
+                            <span class="text-xs font-mono opacity-60 group-hover:opacity-100 transition-opacity" style="color: ${nivel.color};">→</span>
+                        `;
 
-                            <div class="mt-5 pt-4 border-t border-destacado-borde/60">
-                                <button type="button" class="btn-toggle-curiosidad px-4 py-2.5 rounded-xl bg-destacado-btn hover:bg-destacado-btn-hover text-white text-sm font-semibold transition-colors shadow-sm">
-                                    Ver explicación
-                                </button>
-                                <div class="respuesta-curiosidad hidden mt-4 pt-4 border-t border-destacado-borde text-tinta-suave text-sm leading-relaxed select-text">
-                                    <p>${item.explicacion}</p>
-                                </div>
+                        linkPC.addEventListener('mouseenter', () => {
+                            linkPC.style.backgroundColor = hexARgba(nivel.color, 0.10);
+                            linkPC.style.borderColor = hexARgba(nivel.color, 0.30);
+                        });
+                        linkPC.addEventListener('mouseleave', () => {
+                            linkPC.style.backgroundColor = 'transparent';
+                            linkPC.style.borderColor = 'transparent';
+                        });
+
+                        listaNivelesEscritorio.appendChild(linkPC);
+
+                        // Enlace para móvil
+                        const linkMovil = document.createElement('a');
+                        linkMovil.href = nivel.archivo;
+                        linkMovil.className = 'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all border border-transparent hover:bg-papel-oscuro';
+
+                        linkMovil.innerHTML = `
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${nivel.color}; box-shadow: 0 0 8px ${hexARgba(nivel.color, 0.75)};"></span>
+                            <div class="min-w-0 flex-1">
+                                <span class="block text-sm font-bold text-tinta">${nivel.nombre}</span>
+                                <span class="block text-xs text-tinta-suave truncate">${nivel.subtitulo}</span>
                             </div>
                         `;
 
-                        const btnToggle = tarjeta.querySelector('.btn-toggle-curiosidad');
-                        const cajaExplicacion = tarjeta.querySelector('.respuesta-curiosidad');
-
-                        btnToggle.addEventListener('click', (e) => {
-                            e.stopPropagation(); // Evita que al abrir la explicación también deslice la tarjeta
-                            const estaOculta = cajaExplicacion.classList.contains('hidden');
-                            cajaExplicacion.classList.toggle('hidden');
-                            btnToggle.textContent = estaOculta ? 'Ocultar explicación' : 'Ver explicación';
-                        });
-
-                        // Evita deslizar si el usuario está seleccionando texto dentro de la explicación
-                        cajaExplicacion.addEventListener('click', (e) => e.stopPropagation());
-
-                        // Al tocar/cliquear la tarjeta, avanza a la siguiente
-                        tarjeta.addEventListener('click', () => avanzarCuriosidad(1));
-
-                        carruselCuriosidades.appendChild(tarjeta);
+                        listaNivelesMovil.appendChild(linkMovil);
                     });
                 }
 
-                if (btnCuriosidadNext) {
-                    btnCuriosidadNext.addEventListener('click', () => avanzarCuriosidad(1));
-                }
-                if (btnCuriosidadPrev) {
-                    btnCuriosidadPrev.addEventListener('click', () => avanzarCuriosidad(-1));
-                }
-
-                renderizarCuriosidades();
-
                 // -------------------------------------------------------------
-                // 3. RENDERIZADO DE FILTROS Y CARRUSEL DE ARTÍCULOS DEL BLOG
+                // 2. RENDERIZADO DE FILTROS Y CARRUSEL DE ARTÍCULOS Y DESAFÍOS
                 // -------------------------------------------------------------
                 const btnArticulosPrev = document.getElementById('btn-articulos-prev');
                 const btnArticulosNext = document.getElementById('btn-articulos-next');
 
                 function obtenerCategoriasUnicas() {
                     const categorias = new Set(ARTICULOS.map(art => art.categoria));
+                    categorias.add('Desafíos');
                     return ['Todos', ...Array.from(categorias)];
                 }
 
@@ -860,7 +942,6 @@
                         const tarjeta = document.createElement('article');
                         tarjeta.className = 'snap-start shrink-0 w-[88%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-superficie rounded-3xl p-6 border border-borde shadow-sm hover:shadow-md hover:border-acento/40 transition-all flex flex-col justify-between cursor-pointer group';
                         
-						 // Si el artículo tiene imagenFondo, se aplica con una capa oscura encima para mantener el contraste
                         if (art.imagenFondo) {
                             tarjeta.style.backgroundImage = `linear-gradient(to bottom, rgba(28, 33, 43, 0.78), rgba(17, 19, 24, 0.78)), url('${art.imagenFondo}')`;
                             tarjeta.style.backgroundSize = 'cover';
@@ -895,7 +976,6 @@
                     });
                 }
 
-                // Flechas de navegación del carrusel de artículos
                 if (btnArticulosNext) {
                     btnArticulosNext.addEventListener('click', () => {
                         const primeraTarjeta = contenedorArticulos.firstElementChild;
@@ -911,24 +991,44 @@
                     });
                 }
 
-                // Escuchar escritura en el buscador
                 inputBusqueda.addEventListener('input', (e) => {
                     textoBusqueda = e.target.value;
                     renderizarArticulos();
                 });
 
                 // -------------------------------------------------------------
-                // 4. LÓGICA DEL MODAL DE LECTURA
+                // 4. LÓGICA DEL MODAL DE LECTURA (ADAPTABLE AL COLOR NEÓN)
                 // -------------------------------------------------------------
-                function abrirModal(articulo) {
+                function abrirModal(articulo, colorPersonalizado = null) {
                     modalCategoria.textContent = articulo.categoria;
                     modalFecha.textContent = `${articulo.fecha} · ${articulo.tiempoLectura} de lectura`;
                     modalTitulo.textContent = articulo.titulo;
                     modalContenido.innerHTML = articulo.contenido;
+
+                    // Activar botones de explicación oculta en los artículos de Desafíos
+                    modalContenido.querySelectorAll('.btn-toggle-explicacion').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const caja = btn.nextElementSibling;
+                            if (!caja) return;
+                            const estaOculta = caja.classList.contains('hidden');
+                            caja.classList.toggle('hidden');
+                            btn.textContent = estaOculta ? 'Ocultar explicación' : 'Ver explicación';
+                        });
+                    });
+
+                    if (colorPersonalizado) {
+                        modalCategoria.style.color = colorPersonalizado;
+                        modalCategoria.style.backgroundColor = hexARgba(colorPersonalizado, 0.14);
+                        modalCaja.style.borderColor = hexARgba(colorPersonalizado, 0.45);
+                    } else {
+                        modalCategoria.style.color = '';
+                        modalCategoria.style.backgroundColor = '';
+                        modalCaja.style.borderColor = '';
+                    }
                     
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
-                    document.body.style.overflow = 'hidden'; // Evita scroll detrás del modal
+                    document.body.style.overflow = 'hidden';
                 }
 
                 function cerrarModal() {
@@ -943,11 +1043,14 @@
                     if (e.target === modal) cerrarModal();
                 });
                 document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && !modal.classList.contains('hidden')) cerrarModal();
+                    if (e.key === 'Escape') {
+                        if (!modal.classList.contains('hidden')) cerrarModal();
+                        abrirOCerrarDropdownEscritorio(false);
+                    }
                 });
 
                 // -------------------------------------------------------------
-                // 5. RENDERIZADO DE HERRAMIENTAS RECOMENDADAS
+                // 6. RENDERIZADO DE HERRAMIENTAS RECOMENDADAS
                 // -------------------------------------------------------------
                 function renderizarHerramientas() {
                     contenedorHerramientas.innerHTML = '';
@@ -974,7 +1077,7 @@
                 }
 
                 // -------------------------------------------------------------
-                // 6. MINI-HERRAMIENTA: ANALIZADOR DE NÚMEROS PRIMOS
+                // 7. MINI-HERRAMIENTA: ANALIZADOR DE NÚMEROS PRIMOS
                 // -------------------------------------------------------------
                 const inputPrimo = document.getElementById('input-numero-primo');
                 const btnAnalizar = document.getElementById('btn-analizar-numero');
@@ -1032,6 +1135,7 @@
                 renderizarFiltros();
                 renderizarArticulos();
                 renderizarHerramientas();
+                renderizarOpcionesNivelesMenu();
 
             } catch (error) {
                 console.error('Error al inicializar el blog didáctico:', error);

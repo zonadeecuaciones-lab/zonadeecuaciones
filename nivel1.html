@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <!-- =======================================================================
+         CONFIGURACIÓN GENERAL DE NIVEL 1 (CIAN NEÓN: #06B6D4)
+         Archivo independiente anclado a index.html y al resto de niveles.
+    ======================================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel 1: Fundamentos Numéricos y Operaciones | Zona de Ecuaciones</title>
+
+    <!-- Tipografías de Google: "Inter" y "JetBrains Mono" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'papel': '#111318',
+                        'papel-oscuro': '#161920',
+                        'superficie': '#1C212B',
+                        'borde': '#2C3444',
+                        'tinta': '#F1F5F9',
+                        'tinta-suave': '#94A3B8',
+                        'acento': '#06B6D4',
+                        'acento-hover': '#0891B2',
+                        'acento-claro': '#0E2A35'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-papel text-tinta font-sans antialiased selection:bg-acento-claro selection:text-acento min-h-screen flex flex-col">
+
+    <!-- =======================================================================
+         SECCIÓN 1: BARRA DE NAVEGACIÓN (HEADER COMPARTIDO)
+         Anclado a index.html y a nivel1.html ... nivel6.html.
+    ======================================================================== -->
+    <header id="barra-navegacion" class="sticky top-0 z-40 bg-superficie/90 backdrop-blur-md border-b" style="border-bottom-color: rgba(6, 182, 212, 0.45);">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo y Nombre del Sitio (Anclado a index.html) -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-xl shadow-sm group-hover:bg-acento-hover transition-colors overflow-hidden">
+                        <img class="w-10 h-10 rounded-xl object-cover" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden">∑</span>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-tinta leading-tight text-lg">Zona de Ecuaciones</span>
+                        <span class="block text-xs font-medium" style="color: #06B6D4;">Nivel 1</span>
+                    </div> 
+                </a>
+
+                <!-- Enlaces de Navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-tinta-suave">
+                    <a href="index.html" class="hover:text-acento transition-colors py-2">Inicio</a>
+
+                    <!-- Botón Desplegable de Niveles -->
+                    <div id="dropdown-niveles-wrapper" class="relative">
+                        <button 
+                            type="button"
+                            id="btn-dropdown-niveles" 
+                            aria-expanded="false" 
+                            aria-haspopup="true"
+                            class="inline-flex items-center gap-2 py-2 px-3 rounded-xl bg-papel-oscuro/70 hover:bg-papel-oscuro transition-all focus:outline-none"
+                            style="color: #06B6D4;"
+                        >
+                            <span class="w-2.5 h-2.5 rounded-full" style="background-color: #06B6D4; box-shadow: 0 0 8px #06B6D4;"></span>
+                            <span>Nivel 1</span>
+                            <svg id="icono-flecha-niveles" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+
+                        <div 
+                            id="menu-dropdown-niveles" 
+                            class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-superficie border border-borde shadow-2xl p-2 z-50"
+                            role="menu"
+                        >
+                            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-tinta-suave/80 border-b border-borde/70 mb-1.5">
+                                Recorrido por niveles
+                            </div>
+                            <div id="lista-niveles-escritorio" class="space-y-1"></div>
+                        </div>
+                    </div>
+
+                    <a href="index.html#blog" class="hover:text-acento transition-colors py-2">Artículos</a>
+                    <a href="index.html#herramientas" class="hover:text-acento transition-colors py-2">Herramientas</a>
+                    <a href="index.html#acerca" class="hover:text-acento transition-colors py-2">Sobre el proyecto</a>
+                </nav>
+
+                <!-- Botón de Menú para Celulares (Móvil) -->
+                <button id="btn-menu-movil" aria-label="Abrir menú" class="md:hidden p-2 rounded-xl text-tinta-suave hover:bg-papel-oscuro focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable para Celulares -->
+        <div id="menu-movil" class="hidden md:hidden bg-superficie border-t border-borde px-4 pt-2 pb-4 space-y-1 shadow-lg max-h-[82vh] overflow-y-auto">
+            <a href="index.html" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Inicio</a>
+
+            <div class="rounded-xl bg-papel/50 border border-borde/70 overflow-hidden">
+                <button 
+                    type="button" 
+                    id="btn-niveles-movil" 
+                    aria-expanded="false"
+                    class="w-full flex items-center justify-between px-3 py-2.5 text-base font-medium text-tinta hover:bg-papel-oscuro transition-colors"
+                >
+                    <span class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: #06B6D4; box-shadow: 0 0 8px #06B6D4;"></span>
+                        <span>Niveles (1 al 6)</span>
+                    </span>
+                    <svg id="icono-flecha-niveles-movil" class="w-4 h-4 text-tinta-suave transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="lista-niveles-movil" class="hidden px-2 pb-2 space-y-1 border-t border-borde/60 pt-2"></div>
+            </div>
+
+            <a href="index.html#blog" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Artículos y apuntes</a>
+            <a href="index.html#herramientas" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Herramientas</a>
+            <a href="index.html#acerca" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Sobre el proyecto</a>
+        </div>
+    </header>
+
+    <!-- =======================================================================
+         CONTENIDO PRINCIPAL DEL NIVEL 1
+    ======================================================================== -->
+    <main id="contenido-nivel" class="flex-1 w-full overflow-x-hidden">
+        <!-- Se renderiza automáticamente desde NIVEL_ACTUAL en el script -->
+    </main>
+
+    <!-- =======================================================================
+         PIE DE PÁGINA (FOOTER COMPARTIDO)
+    ======================================================================== -->
+    <footer class="bg-[#0B0E13] text-tinta-suave border-t border-borde py-10 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+                <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-lg overflow-hidden">
+                    <img class="w-10 h-10 rounded-xl object-cover" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden">∑</span>
+                </div>
+                <span class="text-tinta font-semibold">Zona de Ecuaciones</span>
+            </a>
+            <p>© <span id="anio-actual"></span> — Material didáctico de acceso libre.</p>
+        </div>
+    </footer>
+
+    <!-- =======================================================================
+         VENTANA MODAL DE LECTURA DE UNIDADES
+    ======================================================================== -->
+    <div id="modal-articulo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div id="modal-caja" class="bg-superficie rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border" style="border-color: rgba(6, 182, 212, 0.45);">
+            <div class="px-6 py-4 border-b border-borde flex justify-between items-center bg-papel/80">
+                <div class="flex items-center gap-2">
+                    <span id="modal-categoria" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide" style="background-color: rgba(6, 182, 212, 0.14); color: #06B6D4;"></span>
+                    <span id="modal-fecha" class="text-xs text-tinta-suave font-medium"></span>
+                </div>
+                <button id="btn-cerrar-modal" aria-label="Cerrar lectura" class="p-2 rounded-xl text-tinta-suave hover:text-tinta hover:bg-papel-oscuro transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+                <h3 id="modal-titulo" class="text-2xl sm:text-3xl font-extrabold text-tinta leading-tight"></h3>
+                <div id="modal-contenido" class="text-tinta-suave leading-relaxed space-y-4 text-base"></div>
+            </div>
+            <div class="px-6 py-4 border-t border-borde bg-papel/60 flex justify-end">
+                <button id="btn-cerrar-modal-inferior" class="px-5 py-2 rounded-xl text-sm font-semibold text-[#0B0E13] transition-opacity hover:opacity-90" style="background-color: #06B6D4;">
+                    Cerrar lectura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         ZONA EDITABLE DEL NIVEL 1 Y MOTOR DE INTERACCIÓN
+    ======================================================================== -->
+    <script>
+        const ENLACES_NIVELES = [
+            { id: 1, nombre: "Nivel 1", subtitulo: "Fundamentos Numéricos y Operaciones", color: "#06B6D4", archivo: "nivel1.html" },
+            { id: 2, nombre: "Nivel 2", subtitulo: "Lenguaje Algebraico y Proporcionalidad", color: "#10B981", archivo: "nivel2.html" },
+            { id: 3, nombre: "Nivel 3", subtitulo: "Geometría Plana y Funciones Lineales", color: "#84CC16", archivo: "nivel3.html" },
+            { id: 4, nombre: "Nivel 4", subtitulo: "Sistemas, Cuadráticas y Polinomios", color: "#F97316", archivo: "nivel4.html" },
+            { id: 5, nombre: "Nivel 5", subtitulo: "Trigonometría, Logaritmos y Probabilidad", color: "#EC4899", archivo: "nivel5.html" },
+            { id: 6, nombre: "Nivel 6", subtitulo: "Límites, Derivadas e Introducción al Cálculo", color: "#A855F7", archivo: "nivel6.html" }
+        ];
+
+        const NIVEL_ACTUAL = {
+            id: 1,
+            nombre: "Nivel 1",
+            subtitulo: "Fundamentos Numéricos y Operaciones",
+            color: "#06B6D4",
+            colorNombre: "Cian Neón",
+            descripcion: "Construye una base sólida dominando los conjuntos numéricos, la jerarquía de operaciones, divisibilidad y el uso intuitivo de fracciones y porcentajes.",
+            anterior: { label: "← Volver a la portada", archivo: "index.html", color: null },
+            siguiente: { label: "Nivel 2 →", subtitulo: "Siguiente nivel", archivo: "nivel2.html", color: "#10B981" },
+            unidades: [
+                {
+                    codigo: "Unidad 1.1",
+                    titulo: "Números Naturales, Enteros y Recta Numérica",
+                    resumen: "Reglas de signos, valor absoluto y jerarquía de operaciones combinadas sin errores.",
+                    contenido: `
+                        <p>Los números enteros amplían a los naturales incorporando el cero y los valores negativos. Visualizarlos sobre la <strong class="text-tinta">recta numérica</strong> convierte sumas y restas en desplazamientos hacia la derecha o hacia la izquierda.</p>
+                        <p>Al resolver cálculos combinados, recuerda siempre separar en términos mediante los signos <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">+</span> y <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">−</span> fuera de paréntesis, y resolver en este orden: paréntesis, potencias/raíces, multiplicaciones/divisiones y finalmente sumas/restas.</p>
+                    `
+                },
+                {
+                    codigo: "Unidad 1.2",
+                    titulo: "Divisibilidad, Primos, MCM y MCD",
+                    resumen: "Criterios rápidos para factorizar números y resolver problemas de encuentros o repartos exactos.",
+                    contenido: `
+                        <p>Todo número entero mayor que 1 puede expresarse de forma única como producto de números primos (<strong class="text-tinta">Teorema Fundamental de la Aritmética</strong>).</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong class="text-tinta">MCM (Mínimo Común Múltiplo):</strong> útil para saber cuándo coinciden eventos periódicos.</li>
+                            <li><strong class="text-tinta">MCD (Máximo Común Divisor):</strong> ideal para dividir cantidades en grupos iguales del mayor tamaño posible.</li>
+                        </ul>
+                    `
+                },
+                {
+                    codigo: "Unidad 1.3",
+                    titulo: "Fracciones, Decimales y Porcentajes",
+                    resumen: "Equivalencias clave y estrategias ágiles para calcular aumentos y descuentos en la vida cotidiana.",
+                    contenido: `
+                        <p>Una fracción <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">a/b</span> representa una parte de un todo o una razón entre dos magnitudes. Pasar con soltura entre fracción (<span class="font-mono">1/4</span>), decimal (<span class="font-mono">0,25</span>) y porcentaje (<span class="font-mono">25%</span>) acelera cualquier cálculo.</p>
+                    `
+                },
+                {
+                    codigo: "Unidad 1.4",
+                    titulo: "Potenciación y Radicación en Enteros",
+                    resumen: "Propiedades de potencias de igual base, exponente cero y cálculo de raíces exactas.",
+                    contenido: `
+                        <p>La potenciación resume multiplicaciones repetidas de un mismo factor: <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">aⁿ</span>. Al multiplicar potencias de igual base los exponentes se suman; al dividir, se restan.</p>
+                        <p>La radicación es su operación inversa: buscar <span class="font-mono">√a</span> equivale a hallar el número no negativo que elevado al cuadrado devuelve <span class="font-mono">a</span>.</p>
+                    `
+                },
+                {
+                    codigo: "Unidad 1.5",
+                    titulo: "Operaciones Combinadas con Racionales",
+                    resumen: "Suma con distinto denominador, simplificación cruzada y división de fracciones.",
+                    contenido: `
+                        <p>Para sumar o restar fracciones se busca un denominador común. Para multiplicar se operan numeradores y denominadores entre sí (conviene simplificar antes), y dividir por una fracción equivale a multiplicar por su inversa.</p>
+                    `
+                },
+                {
+                    codigo: "Unidad 1.6",
+                    titulo: "Notación Científica y Órdenes de Magnitud",
+                    resumen: "Cómo escribir distancias astronómicas o tamaños microscópicos usando potencias de 10.",
+                    contenido: `
+                        <p>Un número en notación científica tiene la forma <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">a × 10ⁿ</span>, donde <span class="font-mono">1 ≤ a &lt; 10</span> y <span class="font-mono">n</span> es un número entero. Facilita comparar y operar magnitudes extremas.</p>
+                    `
+                },
+                {
+                    codigo: "Unidad 1.7",
+                    titulo: "Unidades de Medida y Conversiones",
+                    resumen: "Sistema métrico decimal para longitud, masa, capacidad, superficie y tiempo.",
+                    contenido: `
+                        <p>El sistema métrico se basa en potencias de 10, lo que permite convertir unidades corriendo la coma decimal. En áreas cada salto equivale a <span class="font-mono">100</span> y en volúmenes a <span class="font-mono">1000</span>.</p>
+                    `
+                },
+                {
+                    codigo: "Unidad 1.8",
+                    titulo: "Introducción a la Estadística Descriptiva",
+                    resumen: "Tablas de frecuencias, promedio (media), mediana, moda y gráficos de barras o sectores.",
+                    contenido: `
+                        <p>Las medidas de tendencia central resumen un conjunto de datos en un solo valor representativo: la <strong class="text-tinta">media</strong> reparte el total en partes iguales, la <strong class="text-tinta">mediana</strong> señala el centro ordenado y la <strong class="text-tinta">moda</strong> indica el valor más frecuente.</p>
+                    `
+                }
+            ],
+            desafio: {
+                consigna: "Calcula mentalmente el resultado de <span class='font-mono text-tinta'>20 − 3 × (4 + 2) + 8 ÷ 2</span> respetando la jerarquía de operaciones.",
+                solucion: "Primero resolvemos el paréntesis (<span class='font-mono text-tinta'>4 + 2 = 6</span>), luego multiplicación y división (<span class='font-mono text-tinta'>3 × 6 = 18</span> y <span class='font-mono text-tinta'>8 ÷ 2 = 4</span>). Queda <span class='font-mono text-tinta'>20 − 18 + 4 = 6</span>."
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                document.getElementById('anio-actual').textContent = new Date().getFullYear();
+
+                function hexARgba(hex, alpha) {
+                    const limpio = hex.replace('#', '');
+                    const r = parseInt(limpio.substring(0, 2), 16);
+                    const g = parseInt(limpio.substring(2, 4), 16);
+                    const b = parseInt(limpio.substring(4, 6), 16);
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                }
+
+                // Menú desplegable de niveles (Escritorio y Móvil)
+                const dropdownWrapper = document.getElementById('dropdown-niveles-wrapper');
+                const btnDropdownNiveles = document.getElementById('btn-dropdown-niveles');
+                const menuDropdownNiveles = document.getElementById('menu-dropdown-niveles');
+                const iconoFlechaNiveles = document.getElementById('icono-flecha-niveles');
+                const listaNivelesEscritorio = document.getElementById('lista-niveles-escritorio');
+
+                const btnMenuMovil = document.getElementById('btn-menu-movil');
+                const menuMovil = document.getElementById('menu-movil');
+                const btnNivelesMovil = document.getElementById('btn-niveles-movil');
+                const listaNivelesMovil = document.getElementById('lista-niveles-movil');
+                const iconoFlechaNivelesMovil = document.getElementById('icono-flecha-niveles-movil');
+
+                function toggleDropdown(forzar = null) {
+                    const abierto = !menuDropdownNiveles.classList.contains('hidden');
+                    const nuevo = forzar !== null ? forzar : !abierto;
+                    menuDropdownNiveles.classList.toggle('hidden', !nuevo);
+                    btnDropdownNiveles.setAttribute('aria-expanded', String(nuevo));
+                    iconoFlechaNiveles.classList.toggle('rotate-180', nuevo);
+                }
+
+                btnDropdownNiveles.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleDropdown();
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdownWrapper.contains(e.target)) toggleDropdown(false);
+                });
+
+                btnMenuMovil.addEventListener('click', () => menuMovil.classList.toggle('hidden'));
+                btnNivelesMovil.addEventListener('click', () => {
+                    const oculto = listaNivelesMovil.classList.contains('hidden');
+                    listaNivelesMovil.classList.toggle('hidden');
+                    btnNivelesMovil.setAttribute('aria-expanded', String(oculto));
+                    iconoFlechaNivelesMovil.classList.toggle('rotate-180', oculto);
+                });
+
+                ENLACES_NIVELES.forEach(item => {
+                    const activo = item.id === NIVEL_ACTUAL.id;
+
+                    const linkPC = document.createElement('a');
+                    linkPC.href = item.archivo;
+                    linkPC.className = 'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all group border';
+                    linkPC.style.backgroundColor = activo ? hexARgba(item.color, 0.14) : 'transparent';
+                    linkPC.style.borderColor = activo ? hexARgba(item.color, 0.45) : 'transparent';
+                    linkPC.innerHTML = `
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.color}; box-shadow: 0 0 10px ${hexARgba(item.color, 0.75)};"></span>
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-sm font-bold leading-tight" style="color: ${activo ? item.color : '#F1F5F9'};">${item.nombre}</span>
+                            <span class="block text-xs text-tinta-suave truncate">${item.subtitulo}</span>
+                        </div>
+                        <span class="text-xs font-mono opacity-60 group-hover:opacity-100 transition-opacity" style="color: ${item.color};">→</span>
+                    `;
+                    if (!activo) {
+                        linkPC.addEventListener('mouseenter', () => {
+                            linkPC.style.backgroundColor = hexARgba(item.color, 0.10);
+                            linkPC.style.borderColor = hexARgba(item.color, 0.30);
+                        });
+                        linkPC.addEventListener('mouseleave', () => {
+                            linkPC.style.backgroundColor = 'transparent';
+                            linkPC.style.borderColor = 'transparent';
+                        });
+                    }
+                    listaNivelesEscritorio.appendChild(linkPC);
+
+                    const linkMovil = document.createElement('a');
+                    linkMovil.href = item.archivo;
+                    linkMovil.className = 'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all border';
+                    linkMovil.style.backgroundColor = activo ? hexARgba(item.color, 0.14) : 'transparent';
+                    linkMovil.style.borderColor = activo ? hexARgba(item.color, 0.45) : 'transparent';
+                    linkMovil.innerHTML = `
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.color}; box-shadow: 0 0 8px ${hexARgba(item.color, 0.75)};"></span>
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-sm font-bold" style="color: ${activo ? item.color : '#F1F5F9'};">${item.nombre}</span>
+                            <span class="block text-xs text-tinta-suave truncate">${item.subtitulo}</span>
+                        </div>
+                    `;
+                    listaNivelesMovil.appendChild(linkMovil);
+                });
+
+                // Renderizado del cuerpo del nivel
+                const c = NIVEL_ACTUAL.color;
+                const bgSuave = hexARgba(c, 0.12);
+                const bordeSuave = hexARgba(c, 0.35);
+
+                const tarjetasUnidades = NIVEL_ACTUAL.unidades.map((unidad, idx) => `
+                    <article 
+                        data-unidad-idx="${idx}"
+                        class="snap-start shrink-0 w-[88%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-superficie rounded-3xl p-6 border border-borde transition-all flex flex-col justify-between cursor-pointer group hover:-translate-y-0.5"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide" style="background-color: ${bgSuave}; color: ${c}; border: 1px solid ${bordeSuave};">
+                                    ${unidad.codigo}
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-tinta mb-2 leading-snug group-hover:underline decoration-2 underline-offset-4" style="text-decoration-color: ${c};">
+                                ${unidad.titulo}
+                            </h3>
+                            <p class="text-sm text-tinta-suave leading-relaxed mb-6">
+                                ${unidad.resumen}
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-borde/70 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-tinta-suave">Apunte didáctico</span>
+                            <span style="color: ${c};" class="group-hover:translate-x-1 transition-transform">Abrir unidad →</span>
+                        </div>
+                    </article>
+                `).join('');
+
+                const contenedorPrincipal = document.getElementById('contenido-nivel');
+                contenedorPrincipal.innerHTML = `
+                    <!-- Portada temática del Nivel -->
+                    <section class="relative overflow-hidden bg-superficie border-b" style="border-color: ${bordeSuave}; background-image: radial-gradient(circle at 85% 20%, ${hexARgba(c, 0.16)}, transparent 50%), linear-gradient(to bottom, #161920, #111318);">
+                        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                                <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-tinta-suave hover:text-tinta transition-colors">
+                                    <span>←</span>
+                                    <span>Volver al inicio</span>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                <div class="lg:col-span-7 space-y-4 min-w-0">
+                                    <h1 class="text-3xl sm:text-5xl font-extrabold text-tinta tracking-tight leading-tight">
+                                        <span style="color: ${c};">${NIVEL_ACTUAL.nombre}:</span> ${NIVEL_ACTUAL.subtitulo}
+                                    </h1>
+                                    <p class="text-base sm:text-lg text-tinta-suave leading-relaxed max-w-2xl">
+                                        ${NIVEL_ACTUAL.descripcion}
+                                    </p>
+                                </div>
+
+                                <div class="lg:col-span-5 min-w-0">
+                                    <div id="contenedor-historieta" class="bg-[#0B0E13]/90 rounded-3xl p-6 sm:p-7 border shadow-xl relative overflow-hidden min-h-[180px]" style="border-color: ${bordeSuave}; box-shadow: 0 0 28px ${hexARgba(c, 0.12)};">
+                                        <!-- Espacio vacío reservado para pegar una historieta -->
+										<img class=" rounded-xl object-cover" src="imagenes/aprendermatematica.jpg" alt="aprendermatematica">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Carrusel de 8 Unidades -->
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                        <div class="flex items-end justify-between gap-4 mb-8">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${c};">Contenidos del recorrido (${NIVEL_ACTUAL.unidades.length} unidades)</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mt-1">Unidades de ${NIVEL_ACTUAL.nombre}</h2>
+                                <p class="text-tinta-suave mt-1">Desliza para recorrer las unidades o haz clic en cualquiera para abrir el apunte completo.</p>
+                            </div>
+
+                            <div class="hidden md:flex items-center gap-2 shrink-0">
+                                <button type="button" id="btn-unidades-prev" aria-label="Unidades anteriores" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" id="btn-unidades-next" aria-label="Siguientes unidades" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="carrusel-unidades-nivel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                            ${tarjetasUnidades}
+                        </div>
+                    </section>
+
+                    <!-- Autoevaluación rápida del Nivel -->
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+                        <div class="rounded-3xl p-6 sm:p-8 border bg-superficie" style="border-color: ${bordeSuave}; box-shadow: 0 0 24px ${hexARgba(c, 0.08)};">
+                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider mb-3" style="background-color: ${bgSuave}; color: ${c};">
+                                Autoevaluación de ${NIVEL_ACTUAL.nombre}
+                            </span>
+                            <h3 class="text-xl font-bold text-tinta mb-2">Desafío rápido del nivel</h3>
+                            <p class="text-tinta-suave leading-relaxed mb-5">${NIVEL_ACTUAL.desafio.consigna}</p>
+
+                            <button 
+                                type="button" 
+                                id="btn-toggle-solucion-nivel"
+                                class="px-5 py-2.5 rounded-xl font-semibold text-sm text-[#0B0E13] transition-opacity hover:opacity-90 shadow-sm"
+                                style="background-color: ${c};"
+                            >
+                                Ver solución paso a paso
+                            </button>
+
+                            <div id="caja-solucion-nivel" class="hidden mt-5 pt-5 border-t border-borde text-tinta-suave text-sm sm:text-base leading-relaxed">
+                                <strong class="text-tinta">Resolución:</strong> ${NIVEL_ACTUAL.desafio.solucion}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Navegación inferior entre páginas HTML -->
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                        <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4 pt-6 border-t border-borde">
+                            <a href="${NIVEL_ACTUAL.anterior.archivo}" class="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-superficie border border-borde hover:border-acento/50 transition-all text-sm font-semibold text-tinta">
+                                ${NIVEL_ACTUAL.anterior.label}
+                            </a>
+                            <a href="${NIVEL_ACTUAL.siguiente.archivo}" class="flex items-center justify-end gap-3 px-5 py-3.5 rounded-2xl bg-superficie border border-borde hover:border-tinta-suave/50 transition-all text-right">
+                                <div>
+                                    <span class="block text-xs text-tinta-suave">${NIVEL_ACTUAL.siguiente.subtitulo}</span>
+                                    <span class="block font-bold text-tinta">${NIVEL_ACTUAL.siguiente.label}</span>
+                                </div>
+                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${NIVEL_ACTUAL.siguiente.color}; box-shadow: 0 0 8px ${NIVEL_ACTUAL.siguiente.color};"></span>
+                            </a>
+                        </div>
+                    </section>
+                `;
+
+                // Eventos del carrusel, modal y autoevaluación
+                const carruselUnidades = document.getElementById('carrusel-unidades-nivel');
+                const btnPrev = document.getElementById('btn-unidades-prev');
+                const btnNext = document.getElementById('btn-unidades-next');
+
+                function desplazarCarrusel(dir) {
+                    if (!carruselUnidades || !carruselUnidades.firstElementChild) return;
+                    const paso = carruselUnidades.firstElementChild.offsetWidth + 24;
+                    const alFinal = carruselUnidades.scrollLeft + carruselUnidades.clientWidth >= carruselUnidades.scrollWidth - 8;
+                    if (dir > 0 && alFinal) {
+                        carruselUnidades.scrollTo({ left: 0, behavior: 'smooth' });
+                        return;
+                    }
+                    carruselUnidades.scrollBy({ left: paso * dir, behavior: 'smooth' });
+                }
+
+                if (btnPrev) btnPrev.addEventListener('click', () => desplazarCarrusel(-1));
+                if (btnNext) btnNext.addEventListener('click', () => desplazarCarrusel(1));
+
+                const modal = document.getElementById('modal-articulo');
+                const modalCategoria = document.getElementById('modal-categoria');
+                const modalFecha = document.getElementById('modal-fecha');
+                const modalTitulo = document.getElementById('modal-titulo');
+                const modalContenido = document.getElementById('modal-contenido');
+
+                function cerrarModal() {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+
+                document.getElementById('btn-cerrar-modal').addEventListener('click', cerrarModal);
+                document.getElementById('btn-cerrar-modal-inferior').addEventListener('click', cerrarModal);
+                modal.addEventListener('click', (e) => { if (e.target === modal) cerrarModal(); });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (!modal.classList.contains('hidden')) cerrarModal();
+                        toggleDropdown(false);
+                    }
+                });
+
+                document.querySelectorAll('[data-unidad-idx]').forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        card.style.borderColor = bordeSuave;
+                        card.style.boxShadow = `0 10px 25px -10px ${hexARgba(c, 0.25)}`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.borderColor = '#2C3444';
+                        card.style.boxShadow = 'none';
+                    });
+                    card.addEventListener('click', () => {
+                        const idx = parseInt(card.getAttribute('data-unidad-idx'), 10);
+                        const u = NIVEL_ACTUAL.unidades[idx];
+                        if (!u) return;
+                        modalCategoria.textContent = `${NIVEL_ACTUAL.nombre} · ${u.codigo}`;
+                        modalFecha.textContent = NIVEL_ACTUAL.subtitulo;
+                        modalTitulo.textContent = u.titulo;
+                        modalContenido.innerHTML = u.contenido;
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+
+                const btnSolucion = document.getElementById('btn-toggle-solucion-nivel');
+                const cajaSolucion = document.getElementById('caja-solucion-nivel');
+                btnSolucion.addEventListener('click', () => {
+                    const oculta = cajaSolucion.classList.contains('hidden');
+                    cajaSolucion.classList.toggle('hidden');
+                    btnSolucion.textContent = oculta ? 'Ocultar solución' : 'Ver solución paso a paso';
+                });
+
+            } catch (error) {
+                console.error('Error al inicializar Nivel 1:', error);
+            }
+        });
+    </script>
+</body>
+</html>

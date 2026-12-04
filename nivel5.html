@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <!-- =======================================================================
+         CONFIGURACIÓN GENERAL DE NIVEL 5 (MAGENTA / ROSA NEÓN: #EC4899)
+         Archivo independiente anclado a index.html y al resto de niveles.
+    ======================================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel 5: Trigonometría, Logaritmos y Probabilidad | Zona de Ecuaciones</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'papel': '#111318',
+                        'papel-oscuro': '#161920',
+                        'superficie': '#1C212B',
+                        'borde': '#2C3444',
+                        'tinta': '#F1F5F9',
+                        'tinta-suave': '#94A3B8',
+                        'acento': '#06B6D4',
+                        'acento-hover': '#0891B2',
+                        'acento-claro': '#0E2A35'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-papel text-tinta font-sans antialiased selection:bg-acento-claro selection:text-acento min-h-screen flex flex-col">
+
+    <header id="barra-navegacion" class="sticky top-0 z-40 bg-superficie/90 backdrop-blur-md border-b" style="border-bottom-color: rgba(236, 72, 153, 0.45);">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-xl shadow-sm group-hover:bg-acento-hover transition-colors overflow-hidden">
+                        <img class="w-10 h-10 rounded-xl object-cover" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden">∑</span>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-tinta leading-tight text-lg">Zona de Ecuaciones</span>
+                        <span class="block text-xs font-medium" style="color: #EC4899;">Nivel 5</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-tinta-suave">
+                    <a href="index.html" class="hover:text-acento transition-colors py-2">Inicio</a>
+
+                    <div id="dropdown-niveles-wrapper" class="relative">
+                        <button 
+                            type="button"
+                            id="btn-dropdown-niveles" 
+                            aria-expanded="false" 
+                            aria-haspopup="true"
+                            class="inline-flex items-center gap-2 py-2 px-3 rounded-xl bg-papel-oscuro/70 hover:bg-papel-oscuro transition-all focus:outline-none"
+                            style="color: #EC4899;"
+                        >
+                            <span class="w-2.5 h-2.5 rounded-full" style="background-color: #EC4899; box-shadow: 0 0 8px #EC4899;"></span>
+                            <span>Nivel 5</span>
+                            <svg id="icono-flecha-niveles" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+
+                        <div 
+                            id="menu-dropdown-niveles" 
+                            class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-superficie border border-borde shadow-2xl p-2 z-50"
+                            role="menu"
+                        >
+                            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-tinta-suave/80 border-b border-borde/70 mb-1.5">
+                                Recorrido por niveles
+                            </div>
+                            <div id="lista-niveles-escritorio" class="space-y-1"></div>
+                        </div>
+                    </div>
+
+                    <a href="index.html#blog" class="hover:text-acento transition-colors py-2">Artículos</a>
+                    <a href="index.html#herramientas" class="hover:text-acento transition-colors py-2">Herramientas</a>
+                    <a href="index.html#acerca" class="hover:text-acento transition-colors py-2">Sobre el proyecto</a>
+                </nav>
+
+                <button id="btn-menu-movil" aria-label="Abrir menú" class="md:hidden p-2 rounded-xl text-tinta-suave hover:bg-papel-oscuro focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="menu-movil" class="hidden md:hidden bg-superficie border-t border-borde px-4 pt-2 pb-4 space-y-1 shadow-lg max-h-[82vh] overflow-y-auto">
+            <a href="index.html" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Inicio</a>
+
+            <div class="rounded-xl bg-papel/50 border border-borde/70 overflow-hidden">
+                <button 
+                    type="button" 
+                    id="btn-niveles-movil" 
+                    aria-expanded="false"
+                    class="w-full flex items-center justify-between px-3 py-2.5 text-base font-medium text-tinta hover:bg-papel-oscuro transition-colors"
+                >
+                    <span class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: #EC4899; box-shadow: 0 0 8px #EC4899;"></span>
+                        <span>Niveles (1 al 6)</span>
+                    </span>
+                    <svg id="icono-flecha-niveles-movil" class="w-4 h-4 text-tinta-suave transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="lista-niveles-movil" class="hidden px-2 pb-2 space-y-1 border-t border-borde/60 pt-2"></div>
+            </div>
+
+            <a href="index.html#blog" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Artículos y apuntes</a>
+            <a href="index.html#herramientas" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Herramientas</a>
+            <a href="index.html#acerca" class="block px-3 py-2.5 rounded-xl text-base font-medium text-tinta hover:bg-acento-claro hover:text-acento">Sobre el proyecto</a>
+        </div>
+    </header>
+
+    <main id="contenido-nivel" class="flex-1 w-full overflow-x-hidden"></main>
+
+    <footer class="bg-[#0B0E13] text-tinta-suave border-t border-borde py-10 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+                <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-lg overflow-hidden">
+                    <img class="w-10 h-10 rounded-xl object-cover" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden">∑</span>
+                </div>
+                <span class="text-tinta font-semibold">Zona de Ecuaciones</span>
+            </a>
+            <p>© <span id="anio-actual"></span> — Material didáctico de acceso libre.</p>
+        </div>
+    </footer>
+
+    <div id="modal-articulo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div id="modal-caja" class="bg-superficie rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border" style="border-color: rgba(236, 72, 153, 0.45);">
+            <div class="px-6 py-4 border-b border-borde flex justify-between items-center bg-papel/80">
+                <div class="flex items-center gap-2">
+                    <span id="modal-categoria" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide" style="background-color: rgba(236, 72, 153, 0.14); color: #EC4899;"></span>
+                    <span id="modal-fecha" class="text-xs text-tinta-suave font-medium"></span>
+                </div>
+                <button id="btn-cerrar-modal" aria-label="Cerrar lectura" class="p-2 rounded-xl text-tinta-suave hover:text-tinta hover:bg-papel-oscuro transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+                <h3 id="modal-titulo" class="text-2xl sm:text-3xl font-extrabold text-tinta leading-tight"></h3>
+                <div id="modal-contenido" class="text-tinta-suave leading-relaxed space-y-4 text-base"></div>
+            </div>
+            <div class="px-6 py-4 border-t border-borde bg-papel/60 flex justify-end">
+                <button id="btn-cerrar-modal-inferior" class="px-5 py-2 rounded-xl text-sm font-semibold text-[#0B0E13] transition-opacity hover:opacity-90" style="background-color: #EC4899;">
+                    Cerrar lectura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ENLACES_NIVELES = [
+            { id: 1, nombre: "Nivel 1", subtitulo: "Fundamentos Numéricos y Operaciones", color: "#06B6D4", archivo: "nivel1.html" },
+            { id: 2, nombre: "Nivel 2", subtitulo: "Lenguaje Algebraico y Proporcionalidad", color: "#10B981", archivo: "nivel2.html" },
+            { id: 3, nombre: "Nivel 3", subtitulo: "Geometría Plana y Funciones Lineales", color: "#84CC16", archivo: "nivel3.html" },
+            { id: 4, nombre: "Nivel 4", subtitulo: "Sistemas, Cuadráticas y Polinomios", color: "#F97316", archivo: "nivel4.html" },
+            { id: 5, nombre: "Nivel 5", subtitulo: "Trigonometría, Logaritmos y Probabilidad", color: "#EC4899", archivo: "nivel5.html" },
+            { id: 6, nombre: "Nivel 6", subtitulo: "Límites, Derivadas e Introducción al Cálculo", color: "#A855F7", archivo: "nivel6.html" }
+        ];
+
+        const NIVEL_ACTUAL = {
+            id: 5,
+            nombre: "Nivel 5",
+            subtitulo: "Trigonometría, Logaritmos y Probabilidad",
+            color: "#EC4899",
+            colorNombre: "Magenta / Rosa Neón",
+            descripcion: "Explora modelos periódicos, crecimientos exponenciales, escalas logarítmicas y herramientas de análisis combinatorio y probabilidad.",
+            anterior: { label: "← Nivel 4", subtitulo: "Nivel anterior", archivo: "nivel4.html", color: "#F97316" },
+            siguiente: { label: "Nivel 6 →", subtitulo: "Siguiente nivel", archivo: "nivel6.html", color: "#A855F7" },
+            unidades: [
+                {
+                    codigo: "Unidad 5.1",
+                    titulo: "Razones Trigonométricas y Circunferencia Unitaria",
+                    resumen: "Seno, coseno y tangente, sistema circular (radianes) y signos en los cuatro cuadrantes.",
+                    contenido: `<p>En la circunferencia unitaria, cada ángulo <span class="font-mono">θ</span> determina un punto de coordenadas <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">(cos θ, sen θ)</span>. Esto extiende la trigonometría a cualquier ángulo y da origen a las ondas sinusoidales.</p>`
+                },
+                {
+                    codigo: "Unidad 5.2",
+                    titulo: "Funciones Exponenciales y Logarítmicas",
+                    resumen: "Propiedades de los logaritmos, ecuaciones exponenciales y modelos de crecimiento o decaimiento.",
+                    contenido: `<p>La función exponencial <span class="font-mono">aˣ</span> y el logaritmo <span class="font-mono">logₐ(x)</span> son funciones inversas. Sus propiedades permiten convertir productos en sumas y bajar exponentes para despejar incógnitas.</p>`
+                },
+                {
+                    codigo: "Unidad 5.3",
+                    titulo: "Combinatoria y Probabilidad Condicional",
+                    resumen: "Permutaciones, variaciones, combinaciones y regla de Laplace aplicada a eventos dependientes.",
+                    contenido: `<p>Distinguir si el orden importa (variaciones/permutaciones) o no importa (combinaciones) es la clave para contar correctamente los casos posibles y favorables.</p>`
+                },
+                {
+                    codigo: "Unidad 5.4",
+                    titulo: "Teoremas del Seno y del Coseno",
+                    resumen: "Resolución de triángulos oblicuángulos en problemas de navegación y topografía.",
+                    contenido: `<p>El Teorema del Coseno (<span class="font-mono">c² = a² + b² − 2ab·cos C</span>) generaliza el Teorema de Pitágoras a cualquier triángulo, tenga o no un ángulo recto.</p>`
+                },
+                {
+                    codigo: "Unidad 5.5",
+                    titulo: "Identidades y Ecuaciones Trigonométricas",
+                    resumen: "Transformación de expresiones periódicas y búsqueda de soluciones en un intervalo dado.",
+                    contenido: `<p>A partir de la identidad pitagórica <span class="font-mono">sen²(x) + cos²(x) = 1</span> y las fórmulas del ángulo doble se pueden simplificar ecuaciones trigonométricas complejas.</p>`
+                },
+                {
+                    codigo: "Unidad 5.6",
+                    titulo: "Sucesiones Aritméticas y Geométricas",
+                    resumen: "Término general, suma de los primeros n términos y aplicaciones financieras (interés compuesto).",
+                    contenido: `<p>En una sucesión aritmética se suma una diferencia constante; en una geométrica se multiplica por una razón constante, modelando desde cuotas hasta crecimiento poblacional.</p>`
+                },
+                {
+                    codigo: "Unidad 5.7",
+                    titulo: "Secciones Cónicas: Circunferencia y Elipse",
+                    resumen: "Ecuaciones canónicas, centros, focos y excentricidad en el plano cartesiano.",
+                    contenido: `<p>Las cónicas surgen al cortar un cono doble con un plano. La circunferencia, la elipse, la parábola y la hipérbola describen desde órbitas planetarias hasta reflectores acústicos.</p>`
+                },
+                {
+                    codigo: "Unidad 5.8",
+                    titulo: "Variables Aleatorias y Esperanza Matemática",
+                    resumen: "Distribuciones discretas, valor esperado y toma de decisiones bajo incertidumbre.",
+                    contenido: `<p>La esperanza matemática pondera cada resultado posible por su probabilidad de ocurrencia, indicando el promedio teórico a largo plazo de un experimento aleatorio.</p>`
+                }
+            ],
+            desafio: {
+                consigna: "Resuelve la ecuación exponencial <span class='font-mono text-tinta'>2^(x + 1) = 32</span> sin usar calculadora.",
+                solucion: "Escribimos 32 como potencia de 2: <span class='font-mono text-tinta'>32 = 2⁵</span>. Igualando exponentes: <span class='font-mono text-tinta'>x + 1 = 5</span>, de donde <span class='font-mono text-tinta'>x = 4</span>."
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                document.getElementById('anio-actual').textContent = new Date().getFullYear();
+
+                function hexARgba(hex, alpha) {
+                    const limpio = hex.replace('#', '');
+                    const r = parseInt(limpio.substring(0, 2), 16);
+                    const g = parseInt(limpio.substring(2, 4), 16);
+                    const b = parseInt(limpio.substring(4, 6), 16);
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                }
+
+                const dropdownWrapper = document.getElementById('dropdown-niveles-wrapper');
+                const btnDropdownNiveles = document.getElementById('btn-dropdown-niveles');
+                const menuDropdownNiveles = document.getElementById('menu-dropdown-niveles');
+                const iconoFlechaNiveles = document.getElementById('icono-flecha-niveles');
+                const listaNivelesEscritorio = document.getElementById('lista-niveles-escritorio');
+
+                const btnMenuMovil = document.getElementById('btn-menu-movil');
+                const menuMovil = document.getElementById('menu-movil');
+                const btnNivelesMovil = document.getElementById('btn-niveles-movil');
+                const listaNivelesMovil = document.getElementById('lista-niveles-movil');
+                const iconoFlechaNivelesMovil = document.getElementById('icono-flecha-niveles-movil');
+
+                function toggleDropdown(forzar = null) {
+                    const abierto = !menuDropdownNiveles.classList.contains('hidden');
+                    const nuevo = forzar !== null ? forzar : !abierto;
+                    menuDropdownNiveles.classList.toggle('hidden', !nuevo);
+                    btnDropdownNiveles.setAttribute('aria-expanded', String(nuevo));
+                    iconoFlechaNiveles.classList.toggle('rotate-180', nuevo);
+                }
+
+                btnDropdownNiveles.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleDropdown();
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdownWrapper.contains(e.target)) toggleDropdown(false);
+                });
+
+                btnMenuMovil.addEventListener('click', () => menuMovil.classList.toggle('hidden'));
+                btnNivelesMovil.addEventListener('click', () => {
+                    const oculto = listaNivelesMovil.classList.contains('hidden');
+                    listaNivelesMovil.classList.toggle('hidden');
+                    btnNivelesMovil.setAttribute('aria-expanded', String(oculto));
+                    iconoFlechaNivelesMovil.classList.toggle('rotate-180', oculto);
+                });
+
+                ENLACES_NIVELES.forEach(item => {
+                    const activo = item.id === NIVEL_ACTUAL.id;
+
+                    const linkPC = document.createElement('a');
+                    linkPC.href = item.archivo;
+                    linkPC.className = 'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all group border';
+                    linkPC.style.backgroundColor = activo ? hexARgba(item.color, 0.14) : 'transparent';
+                    linkPC.style.borderColor = activo ? hexARgba(item.color, 0.45) : 'transparent';
+                    linkPC.innerHTML = `
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.color}; box-shadow: 0 0 10px ${hexARgba(item.color, 0.75)};"></span>
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-sm font-bold leading-tight" style="color: ${activo ? item.color : '#F1F5F9'};">${item.nombre}</span>
+                            <span class="block text-xs text-tinta-suave truncate">${item.subtitulo}</span>
+                        </div>
+                        <span class="text-xs font-mono opacity-60 group-hover:opacity-100 transition-opacity" style="color: ${item.color};">→</span>
+                    `;
+                    if (!activo) {
+                        linkPC.addEventListener('mouseenter', () => {
+                            linkPC.style.backgroundColor = hexARgba(item.color, 0.10);
+                            linkPC.style.borderColor = hexARgba(item.color, 0.30);
+                        });
+                        linkPC.addEventListener('mouseleave', () => {
+                            linkPC.style.backgroundColor = 'transparent';
+                            linkPC.style.borderColor = 'transparent';
+                        });
+                    }
+                    listaNivelesEscritorio.appendChild(linkPC);
+
+                    const linkMovil = document.createElement('a');
+                    linkMovil.href = item.archivo;
+                    linkMovil.className = 'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all border';
+                    linkMovil.style.backgroundColor = activo ? hexARgba(item.color, 0.14) : 'transparent';
+                    linkMovil.style.borderColor = activo ? hexARgba(item.color, 0.45) : 'transparent';
+                    linkMovil.innerHTML = `
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.color}; box-shadow: 0 0 8px ${hexARgba(item.color, 0.75)};"></span>
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-sm font-bold" style="color: ${activo ? item.color : '#F1F5F9'};">${item.nombre}</span>
+                            <span class="block text-xs text-tinta-suave truncate">${item.subtitulo}</span>
+                        </div>
+                    `;
+                    listaNivelesMovil.appendChild(linkMovil);
+                });
+
+                const c = NIVEL_ACTUAL.color;
+                const bgSuave = hexARgba(c, 0.12);
+                const bordeSuave = hexARgba(c, 0.35);
+
+                const tarjetasUnidades = NIVEL_ACTUAL.unidades.map((unidad, idx) => `
+                    <article 
+                        data-unidad-idx="${idx}"
+                        class="snap-start shrink-0 w-[88%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-superficie rounded-3xl p-6 border border-borde transition-all flex flex-col justify-between cursor-pointer group hover:-translate-y-0.5"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide" style="background-color: ${bgSuave}; color: ${c}; border: 1px solid ${bordeSuave};">
+                                    ${unidad.codigo}
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-tinta mb-2 leading-snug group-hover:underline decoration-2 underline-offset-4" style="text-decoration-color: ${c};">
+                                ${unidad.titulo}
+                            </h3>
+                            <p class="text-sm text-tinta-suave leading-relaxed mb-6">
+                                ${unidad.resumen}
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-borde/70 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-tinta-suave">Apunte didáctico</span>
+                            <span style="color: ${c};" class="group-hover:translate-x-1 transition-transform">Abrir unidad →</span>
+                        </div>
+                    </article>
+                `).join('');
+
+                const contenedorPrincipal = document.getElementById('contenido-nivel');
+                contenedorPrincipal.innerHTML = `
+                    <section class="relative overflow-hidden bg-superficie border-b" style="border-color: ${bordeSuave}; background-image: radial-gradient(circle at 85% 20%, ${hexARgba(c, 0.16)}, transparent 50%), linear-gradient(to bottom, #161920, #111318);">
+                        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                                <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-tinta-suave hover:text-tinta transition-colors">
+                                    <span>←</span>
+                                    <span>Volver al inicio</span>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                <div class="lg:col-span-7 space-y-4 min-w-0">
+                                    <h1 class="text-3xl sm:text-5xl font-extrabold text-tinta tracking-tight leading-tight">
+                                        <span style="color: ${c};">${NIVEL_ACTUAL.nombre}:</span> ${NIVEL_ACTUAL.subtitulo}
+                                    </h1>
+                                    <p class="text-base sm:text-lg text-tinta-suave leading-relaxed max-w-2xl">
+                                        ${NIVEL_ACTUAL.descripcion}
+                                    </p>
+                                </div>
+
+                                <div class="lg:col-span-5 min-w-0">
+                                    <div id="contenedor-historieta" class="bg-[#0B0E13]/90 rounded-3xl p-6 sm:p-7 border shadow-xl relative overflow-hidden min-h-[180px]" style="border-color: ${bordeSuave}; box-shadow: 0 0 28px ${hexARgba(c, 0.12)};">
+                                        <!-- Espacio vacío reservado para pegar una historieta -->
+										<img class=" rounded-xl object-cover" src="imagenes/vinetaprobabilidad.jpg" alt="vinetaprobabilidad">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                        <div class="flex items-end justify-between gap-4 mb-8">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${c};">Contenidos del recorrido (${NIVEL_ACTUAL.unidades.length} unidades)</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mt-1">Unidades de ${NIVEL_ACTUAL.nombre}</h2>
+                                <p class="text-tinta-suave mt-1">Desliza para recorrer las unidades o haz clic en cualquiera para abrir el apunte completo.</p>
+                            </div>
+
+                            <div class="hidden md:flex items-center gap-2 shrink-0">
+                                <button type="button" id="btn-unidades-prev" aria-label="Unidades anteriores" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" id="btn-unidades-next" aria-label="Siguientes unidades" class="p-2.5 rounded-xl bg-superficie border border-borde text-tinta-suave hover:text-tinta transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="carrusel-unidades-nivel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                            ${tarjetasUnidades}
+                        </div>
+                    </section>
+
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+                        <div class="rounded-3xl p-6 sm:p-8 border bg-superficie" style="border-color: ${bordeSuave}; box-shadow: 0 0 24px ${hexARgba(c, 0.08)};">
+                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider mb-3" style="background-color: ${bgSuave}; color: ${c};">
+                                Autoevaluación de ${NIVEL_ACTUAL.nombre}
+                            </span>
+                            <h3 class="text-xl font-bold text-tinta mb-2">Desafío rápido del nivel</h3>
+                            <p class="text-tinta-suave leading-relaxed mb-5">${NIVEL_ACTUAL.desafio.consigna}</p>
+
+                            <button 
+                                type="button" 
+                                id="btn-toggle-solucion-nivel"
+                                class="px-5 py-2.5 rounded-xl font-semibold text-sm text-[#0B0E13] transition-opacity hover:opacity-90 shadow-sm"
+                                style="background-color: ${c};"
+                            >
+                                Ver solución paso a paso
+                            </button>
+
+                            <div id="caja-solucion-nivel" class="hidden mt-5 pt-5 border-t border-borde text-tinta-suave text-sm sm:text-base leading-relaxed">
+                                <strong class="text-tinta">Resolución:</strong> ${NIVEL_ACTUAL.desafio.solucion}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                        <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4 pt-6 border-t border-borde">
+                            <a href="${NIVEL_ACTUAL.anterior.archivo}" class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-superficie border border-borde hover:border-tinta-suave/50 transition-all text-left">
+                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${NIVEL_ACTUAL.anterior.color}; box-shadow: 0 0 8px ${NIVEL_ACTUAL.anterior.color};"></span>
+                                <div>
+                                    <span class="block text-xs text-tinta-suave">${NIVEL_ACTUAL.anterior.subtitulo}</span>
+                                    <span class="block font-bold text-tinta">${NIVEL_ACTUAL.anterior.label}</span>
+                                </div>
+                            </a>
+                            <a href="${NIVEL_ACTUAL.siguiente.archivo}" class="flex items-center justify-end gap-3 px-5 py-3.5 rounded-2xl bg-superficie border border-borde hover:border-tinta-suave/50 transition-all text-right">
+                                <div>
+                                    <span class="block text-xs text-tinta-suave">${NIVEL_ACTUAL.siguiente.subtitulo}</span>
+                                    <span class="block font-bold text-tinta">${NIVEL_ACTUAL.siguiente.label}</span>
+                                </div>
+                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${NIVEL_ACTUAL.siguiente.color}; box-shadow: 0 0 8px ${NIVEL_ACTUAL.siguiente.color};"></span>
+                            </a>
+                        </div>
+                    </section>
+                `;
+
+                const carruselUnidades = document.getElementById('carrusel-unidades-nivel');
+                const btnPrev = document.getElementById('btn-unidades-prev');
+                const btnNext = document.getElementById('btn-unidades-next');
+
+                function desplazarCarrusel(dir) {
+                    if (!carruselUnidades || !carruselUnidades.firstElementChild) return;
+                    const paso = carruselUnidades.firstElementChild.offsetWidth + 24;
+                    const alFinal = carruselUnidades.scrollLeft + carruselUnidades.clientWidth >= carruselUnidades.scrollWidth - 8;
+                    if (dir > 0 && alFinal) {
+                        carruselUnidades.scrollTo({ left: 0, behavior: 'smooth' });
+                        return;
+                    }
+                    carruselUnidades.scrollBy({ left: paso * dir, behavior: 'smooth' });
+                }
+
+                if (btnPrev) btnPrev.addEventListener('click', () => desplazarCarrusel(-1));
+                if (btnNext) btnNext.addEventListener('click', () => desplazarCarrusel(1));
+
+                const modal = document.getElementById('modal-articulo');
+                const modalCategoria = document.getElementById('modal-categoria');
+                const modalFecha = document.getElementById('modal-fecha');
+                const modalTitulo = document.getElementById('modal-titulo');
+                const modalContenido = document.getElementById('modal-contenido');
+
+                function cerrarModal() {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+
+                document.getElementById('btn-cerrar-modal').addEventListener('click', cerrarModal);
+                document.getElementById('btn-cerrar-modal-inferior').addEventListener('click', cerrarModal);
+                modal.addEventListener('click', (e) => { if (e.target === modal) cerrarModal(); });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (!modal.classList.contains('hidden')) cerrarModal();
+                        toggleDropdown(false);
+                    }
+                });
+
+                document.querySelectorAll('[data-unidad-idx]').forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        card.style.borderColor = bordeSuave;
+                        card.style.boxShadow = `0 10px 25px -10px ${hexARgba(c, 0.25)}`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.borderColor = '#2C3444';
+                        card.style.boxShadow = 'none';
+                    });
+                    card.addEventListener('click', () => {
+                        const idx = parseInt(card.getAttribute('data-unidad-idx'), 10);
+                        const u = NIVEL_ACTUAL.unidades[idx];
+                        if (!u) return;
+                        modalCategoria.textContent = `${NIVEL_ACTUAL.nombre} · ${u.codigo}`;
+                        modalFecha.textContent = NIVEL_ACTUAL.subtitulo;
+                        modalTitulo.textContent = u.titulo;
+                        modalContenido.innerHTML = u.contenido;
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+
+                const btnSolucion = document.getElementById('btn-toggle-solucion-nivel');
+                const cajaSolucion = document.getElementById('caja-solucion-nivel');
+                btnSolucion.addEventListener('click', () => {
+                    const oculta = cajaSolucion.classList.contains('hidden');
+                    cajaSolucion.classList.toggle('hidden');
+                    btnSolucion.textContent = oculta ? 'Ocultar solución' : 'Ver solución paso a paso';
+                });
+
+            } catch (error) {
+                console.error('Error al inicializar Nivel 5:', error);
+            }
+        });
+    </script>
+</body>
+</html>
