@@ -69,7 +69,7 @@
                 <!-- Logo y Nombre del Sitio -->
                 <a href="#inicio" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 rounded-xl bg-acento text-white flex items-center justify-center font-mono font-bold text-xl shadow-sm group-hover:bg-acento-hover transition-colors">
-                        <img class="w-10 h-10 rounded-xl" src="ZDE.png" alt="Logo Zona de Ecuaciones">
+                        <img class="w-10 h-10 rounded-xl" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones">
                     </div>
                     <div>
                         <!-- EDITABLE: Nombre principal y subtítulo corto -->
@@ -112,7 +112,8 @@
              Primera impresión del sitio. Presenta el propósito del blog.
              Puedes editar el título, la descripción y la fórmula destacada.
         ==================================================================== -->
-        <section id="inicio" class="relative overflow-hidden bg-superficie border-b border-borde">
+        <!--<section id="inicio" class="relative overflow-hidden bg-superficie border-b border-borde" >  --> 
+		<section id="inicio" class="relative overflow-hidden bg-superficie border-b border-borde bg-cover bg-center" style="background-image: linear-gradient(to right, rgba(17, 19, 24, 0.92), rgba(28, 33, 43, 0.80)), url('imagenes/fondoportada.jpg');">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     
@@ -355,9 +356,10 @@
     <footer class="bg-[#0B0E13] text-tinta-suave border-t border-borde py-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
             <div class="flex items-center gap-2">
-                <span class="font-mono font-bold text-white bg-acento px-2 py-0.5 rounded-md">∑</span>
+			 <img class="w-10 h-10 rounded-xl" src="imagenes/ZDE.png" alt="Logo Zona de Ecuaciones">
+             
                 <!-- EDITABLE: Nombre en el pie de página -->
-                <span class="text-tinta font-semibold">Espacio Matemático</span>
+                <span class="text-tinta font-semibold">Zona de Ecuaciones</span>
             </div>
             <p>© <span id="anio-actual"></span> — Material didáctico de acceso libre.</p>
         </div>
@@ -425,13 +427,20 @@
                 fecha: "Diciembre 2026",
                 tiempoLectura: "3 min",
                 resumen: "Cómo una simple regla de suma describe espirales en girasoles, caracoles y piñas de pino.",
+				// EDITABLE: Reemplaza esta URL por el nombre exacto de tu imagen (ej: "fibonacci.jpg")
+                imagenFondo: "imagenes/fibonacci.png",
                 contenido: `
+								
                     <p>La sucesión de Fibonacci comienza con los números <strong class="font-mono text-tinta">0</strong> y <strong class="font-mono text-tinta">1</strong>. A partir de ahí, cada término se obtiene sumando los dos anteriores: <span class="font-mono bg-papel-oscuro text-tinta px-2 py-0.5 rounded">0, 1, 1, 2, 3, 5, 8, 13, 21, 34...</span></p>
                     <p>Lo fascinante no es solo su simplicidad algebraica, sino la frecuencia con la que aparece en sistemas biológicos. Las semillas de un girasol, por ejemplo, se organizan en espirales cuyo número casi siempre corresponde a términos consecutivos de esta sucesión.</p>
                     <div class="p-4 rounded-2xl bg-acento-claro border border-acento/20 text-tinta">
                         <strong>Dato clave:</strong> Si divides un término por el anterior (por ejemplo, 34 / 21), el resultado se acerca cada vez más al <em>número áureo</em> (<span class="font-mono">φ ≈ 1,61803...</span>).
                     </div>
-                    <p>Esta disposición permite a las plantas aprovechar al máximo la luz solar y empaquetar la mayor cantidad de semillas sin dejar huecos.</p>
+                    <p>Esta disposición permite a las plantas aprovechar al máximo la luz solar y empaquetar la mayor cantidad de semillas sin dejar huecos.
+					<p></p>
+					<a href="https://w.wiki/8Lyi" target="_blank" rel="noopener noreferrer">
+					<img src="imagenes/ODF.png" alt="Ir a Wikipedia" width="32" height="32">
+					</a></p>
                 `
             },
             {
@@ -441,6 +450,7 @@
                 fecha: "Noviembre 2026",
                 tiempoLectura: "4 min",
                 resumen: "Una explicación intuitiva más allá de la regla escolar, usando la relación entre multiplicación y división.",
+				imagenFondo: "imagenes/trigoajedrez.jpg",
                 contenido: `
                     <p>Muchas veces aprendemos que "no se puede dividir por cero" como si fuera una prohibición arbitraria. Sin embargo, tiene una razón lógica muy clara.</p>
                     <p>Recordemos qué significa dividir: decir que <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">12 ÷ 3 = 4</span> es exactamente lo mismo que afirmar que <span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">4 × 3 = 12</span>.</p>
@@ -546,7 +556,8 @@
                 fecha: "Diciembre 2026",
                 tiempoLectura: "4 min",
                 resumen: "Un famoso acertijo de probabilidad que confundió incluso a matemáticos profesionales y demuestra cómo la información cambia las chances.",
-                contenido: `
+                imagenFondo: "imagenes/montyhall.jpeg",
+				contenido: `
                     <p>Imagina un concurso televisivo con <strong class="font-mono text-tinta">3 puertas</strong>: detrás de una hay un auto y detrás de las otras dos hay cabras. Eliges una puerta (por ejemplo, la 1).</p>
                     <p>El presentador, que sabe dónde está el premio, abre una de las puertas restantes (digamos la 3) mostrando una cabra, y te pregunta: <strong class="text-tinta">¿mantienes tu elección o cambias a la puerta 2?</strong></p>
                     <div class="p-4 rounded-2xl bg-acento-claro border border-acento/20 text-tinta">
@@ -574,6 +585,7 @@
                 fecha: "Diciembre 2026",
                 tiempoLectura: "4 min",
                 resumen: "Cómo duplicar una cantidad 64 veces seguidas produce un número tan colosal que supera la producción mundial de siglos.",
+				imagenFondo: "imagenes/trigoajedrez.jpg",
                 contenido: `
                     <p>Cuenta la leyenda que el inventor del ajedrez pidió como recompensa <strong class="font-mono text-tinta">1 grano de trigo</strong> por la primera casilla del tablero, <strong class="font-mono text-tinta">2</strong> por la segunda, <strong class="font-mono text-tinta">4</strong> por la tercera, duplicando la cantidad en cada una de las 64 casillas.</p>
                     <p>Al principio parece un pedido humilde, pero el crecimiento exponencial (<span class="font-mono bg-papel-oscuro text-tinta px-1.5 py-0.5 rounded">2⁶⁴ − 1</span>) alcanza exactamente <strong class="font-mono text-tinta">18.446.744.073.709.551.615</strong> granos.</p>
@@ -847,6 +859,13 @@
                     filtrados.forEach(art => {
                         const tarjeta = document.createElement('article');
                         tarjeta.className = 'snap-start shrink-0 w-[88%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-superficie rounded-3xl p-6 border border-borde shadow-sm hover:shadow-md hover:border-acento/40 transition-all flex flex-col justify-between cursor-pointer group';
+                        
+						 // Si el artículo tiene imagenFondo, se aplica con una capa oscura encima para mantener el contraste
+                        if (art.imagenFondo) {
+                            tarjeta.style.backgroundImage = `linear-gradient(to bottom, rgba(28, 33, 43, 0.78), rgba(17, 19, 24, 0.78)), url('${art.imagenFondo}')`;
+                            tarjeta.style.backgroundSize = 'cover';
+                            tarjeta.style.backgroundPosition = 'center';
+                        }
                         
                         tarjeta.innerHTML = `
                             <div>
